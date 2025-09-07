@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Infrastructure: Investment Landscape 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            max-height: 50vh;
+        }
+        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/AI Infrastructure Investment Research.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#1A535C]">Navigating the AI Infrastructure Boom</h1>
+            <p class="mt-4 text-lg text-[#4ECDC4] max-w-3xl mx-auto">An investor's guide to the complex world of AI data centers, semiconductors, and geopolitical shifts shaping the next technological revolution.</p>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <div class="lg:col-span-3 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-[#1A535C] mb-4">The AI Gold Rush: Hype vs. Reality</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <div class="md:col-span-1 text-center">
+                        <p class="text-8xl md:text-9xl font-extrabold text-[#FF6B6B]">90%*</p>
+                        <p class="text-xl font-semibold text-[#1A535C]">AI Pilot Failure Rate</p>
+                        <p class="text-sm text-gray-500 mt-2">*According to a widely discussed MIT report. This highlights implementation challenges, not a lack of potential.</p>
+                    </div>
+                    <div class="md:col-span-2 text-gray-700 space-y-4">
+                        <p>The initial frenzy around Generative AI has met a sobering reality. A recent MIT study highlighted that a vast majority of enterprise AI pilots fail to move beyond the experimental phase with measurable ROI within six months. This isn't a sign that AI is a bust, but rather an indication of a significant 'implementation gap'.</p>
+                        <p>Critics of the study argue its definition of "failure" is too narrow, ignoring crucial gains in efficiency, cost reduction, and productivity that don't immediately appear on a balance sheet. The key takeaway for investors is to look beyond the hype. While a bubble may be forming around speculative applications, the foundational layer—the infrastructure that powers AI—represents a tangible, long-term investment opportunity driven by massive, committed capital from the world's largest tech companies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-[#1A535C] mb-2">Anatomy of the AI Ecosystem</h2>
+                <p class="text-gray-600 mb-6 max-w-4xl">Understanding the AI supply chain is crucial for identifying diverse investment opportunities. It's a complex interplay of designers, manufacturers, and operators, each representing a critical link in the value chain.</p>
+                <div class="w-full overflow-x-auto">
+                    <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4 min-w-[700px]">
+                        <div class="text-center p-4 border-2 border-[#FFE66D] rounded-lg bg-[#FFE66D]/20 w-full md:w-1/4">
+                            <h3 class="font-bold text-[#1A535C]">1. Chip Design & IP</h3>
+                            <p class="text-sm text-gray-700">NVIDIA, AMD, Intel, ARM Holdings design the blueprints for AI processors.</p>
+                        </div>
+                        <div class="text-5xl font-light text-[#4ECDC4] transform md:-rotate-0">&rarr;</div>
+                        <div class="text-center p-4 border-2 border-[#4ECDC4] rounded-lg bg-[#4ECDC4]/20 w-full md:w-1/4">
+                            <h3 class="font-bold text-[#1A535C]">2. Manufacturing</h3>
+                            <p class="text-sm text-gray-700">TSMC, Samsung, & Intel Foundry turn designs into physical chips, enabled by equipment from ASML.</p>
+                        </div>
+                        <div class="text-5xl font-light text-[#FF6B6B] transform md:-rotate-0">&rarr;</div>
+                        <div class="text-center p-4 border-2 border-[#FF6B6B] rounded-lg bg-[#FF6B6B]/20 w-full md:w-1/4">
+                            <h3 class="font-bold text-[#1A535C]">3. Data Center Hardware</h3>
+                            <p class="text-sm text-gray-700">Servers (Super Micro), Networking (Arista), Power & Cooling (Vertiv) create the physical environment.</p>
+                        </div>
+                        <div class="text-5xl font-light text-[#1A535C] transform md:-rotate-0">&rarr;</div>
+                        <div class="text-center p-4 border-2 border-[#1A535C] rounded-lg bg-[#1A535C]/20 w-full md:w-1/4">
+                            <h3 class="font-bold text-[#1A535C]">4. Cloud Hyperscalers</h3>
+                            <p class="text-sm text-gray-700">Amazon (AWS), Microsoft (Azure), Google (GCP) buy and deploy hardware at scale for AI services.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-[#1A535C] mb-2">The Global Chip Chessboard: Market Dominance</h2>
+                <p class="text-gray-600 mb-6">The AI accelerator market is currently a near-monopoly. NVIDIA's powerful combination of hardware and its proprietary CUDA software creates a significant barrier to entry, giving it immense pricing power. However, competitors are aggressively pursuing market share.</p>
+                <div class="chart-container">
+                    <canvas id="marketShareChart"></canvas>
+                </div>
+            </div>
+
+            <div class="lg:col-span-1 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-[#1A535C] mb-2">Powering the Revolution</h2>
+                <p class="text-gray-600 mb-6">AI data centers are incredibly power-intensive. This has created a booming sub-sector focused on power delivery, liquid cooling, and energy efficiency, representing a critical bottleneck and investment opportunity.</p>
+                 <div class="chart-container">
+                    <canvas id="powerGrowthChart"></canvas>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-[#1A535C] mb-2">Navigating a Shifting World: Geopolitics & Regional Champions</h2>
+                <p class="text-gray-600 mb-6">Trade tensions and a global push for technological sovereignty are reshaping the semiconductor supply chain. Reliance on US-designed and Taiwan-manufactured chips is prompting Europe and Asia to bolster their domestic capabilities, creating new regional leaders and investment dynamics.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="font-bold text-xl text-[#1A535C] mb-2">🇺🇸 USA</h3>
+                        <p class="text-gray-700 mb-4">Focus on "onshoring" manufacturing via subsidies (CHIPS Act) and tariff pressure. Remains the leader in chip design and cloud infrastructure.</p>
+                        <div class="chart-container h-64 max-h-64">
+                            <canvas id="usaChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-[#1A535C] mb-2">🇪🇺 Europe</h3>
+                        <p class="text-gray-700 mb-4">Home to ASML, a critical chokepoint in the manufacturing process. The EU Chips Act aims to double the EU's market share by 2030.</p>
+                        <div class="chart-container h-64 max-h-64">
+                            <canvas id="europeChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-[#1A535C] mb-2">🌏 Asia</h3>
+                        <p class="text-gray-700 mb-4">Dominates manufacturing (TSMC, Samsung). China is aggressively investing in self-sufficiency (e.g., Cambricon) to counter US restrictions.</p>
+                        <div class="chart-container h-64 max-h-64">
+                            <canvas id="asiaChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-[#1A535C] mb-2">The Road to a Trillion-Dollar Market</h2>
+                <p class="text-gray-600 mb-6">Fueled by AI, automotive innovation, and the Internet of Things, the semiconductor industry is on a path to exceed $1 trillion in annual revenue by 2030. High-Bandwidth Memory (HBM) for AI servers is a particularly explosive growth area.</p>
+                <div class="chart-container h-96">
+                    <canvas id="marketGrowthChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-3 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-[#1A535C] mb-4">Investment Playbook: Top Picks for Growth</h2>
+                <p class="text-gray-600 mb-6">Diversification is key. This list includes market leaders, challengers, critical suppliers, and broad market ETFs to balance risk and capture growth across the AI infrastructure value chain.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#1A535C] mb-4">Short-Term (< 2 Years)</h3>
+                        <ul class="space-y-4">
+                            <li class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <p class="font-bold">NVIDIA (NVDA)</p>
+                                <p class="text-sm text-gray-600">The undisputed leader. Continued high demand for Blackwell and future generation chips ensures strong near-term growth.</p>
+                            </li>
+                            <li class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <p class="font-bold">Vertiv (VRT)</p>
+                                <p class="text-sm text-gray-600">A direct play on the data center buildout, providing essential power and cooling solutions. Strong order backlog.</p>
+                            </li>
+                             <li class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <p class="font-bold">VanEck Semiconductor ETF (SMH)</p>
+                                <p class="text-sm text-gray-600">Provides concentrated exposure to the largest and most liquid semiconductor companies.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#1A535C] mb-4">Long-Term (3-5+ Years)</h3>
+                         <ul class="space-y-4">
+                            <li class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <p class="font-bold">ASML Holding (ASML)</p>
+                                <p class="text-sm text-gray-600">Holds a monopoly on the EUV lithography machines required for all advanced chipmaking. A durable, wide-moat investment.</p>
+                            </li>
+                            <li class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <p class="font-bold">Intel (INTC)</p>
+                                <p class="text-sm text-gray-600">A turnaround play. If its foundry services succeed in capturing major clients, it offers significant upside as a Western alternative to TSMC.</p>
+                            </li>
+                            <li class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <p class="font-bold">iShares Semiconductor ETF (SOXX)</p>
+                                <p class="text-sm text-gray-600">A broad-based ETF covering the entire U.S. semiconductor industry, from design to manufacturing and equipment.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+        <footer class="text-center mt-12 py-6 border-t border-gray-200">
+            <p class="text-sm text-gray-500">Disclaimer: This infographic is for informational purposes only and does not constitute financial advice. All investment decisions should be made with the consultation of a qualified professional. Data is synthesized from public reports and analyst estimates as of Q3 2025.</p>
+        </footer>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const palette = {
+        red: '#FF6B6B',
+        teal: '#4ECDC4',
+        dark_teal: '#1A535C',
+        yellow: '#FFE66D',
+        gray: '#F7F7F7',
+        text: '#333333'
+    };
+
+    const wrapLabel = (str, maxWidth) => {
+        if (str.length <= maxWidth) {
+            return str;
+        }
+        const words = str.split(' ');
+        let lines = [];
+        let currentLine = words[0];
+        for (let i = 1; i < words.length; i++) {
+            if (currentLine.length + words[i].length + 1 < maxWidth) {
+                currentLine += ' ' + words[i];
+            } else {
+                lines.push(currentLine);
+                currentLine = words[i];
+            }
+        }
+        lines.push(currentLine);
+        return lines;
+    };
+    
+    const tooltipConfig = {
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                          return label.join(' ');
+                        } else {
+                          return label;
+                        }
+                    }
+                }
+            },
+            legend: {
+                labels: {
+                    color: palette.text
+                }
+            }
+        }
+    };
+    
+    const marketShareCtx = document.getElementById('marketShareChart');
+    if (marketShareCtx) {
+        new Chart(marketShareCtx, {
+            type: 'bar',
+            data: {
+                labels: ['NVIDIA', 'AMD', 'Intel', 'Cloud Custom (Google, AWS)', 'Other Startups'],
+                datasets: [{
+                    label: 'Estimated AI Accelerator Market Share 2025 (%)',
+                    data: [85, 8, 4, 2, 1],
+                    backgroundColor: [palette.red, palette.teal, palette.dark_teal, palette.yellow, palette.gray],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipConfig,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            color: palette.text,
+                            callback: function(value) {
+                                return value + '%'
+                            }
+                        }
+                    },
+                    y: {
+                       ticks: { color: palette.text }
+                    }
+                }
+            }
+        });
+    }
+
+    const powerGrowthCtx = document.getElementById('powerGrowthChart');
+    if (powerGrowthCtx) {
+        new Chart(powerGrowthCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Data Center Cooling', 'Power Delivery & Grid', 'Server Hardware', 'Networking'],
+                datasets: [{
+                    label: 'Projected Investment Growth by 2030',
+                    data: [40, 35, 15, 10],
+                    backgroundColor: [palette.red, palette.yellow, palette.teal, palette.dark_teal],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipConfig
+            }
+        });
+    }
+
+    const usaCtx = document.getElementById('usaChart');
+    if (usaCtx) {
+        new Chart(usaCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Chip Design', 'Cloud Infra', 'Manufacturing'],
+                datasets: [{
+                    data: [60, 30, 10],
+                    backgroundColor: [palette.dark_teal, palette.teal, palette.yellow],
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, ...tooltipConfig, plugins: { ...tooltipConfig.plugins, legend: { position: 'bottom' } } }
+        });
+    }
+
+    const europeCtx = document.getElementById('europeChart');
+    if (europeCtx) {
+        new Chart(europeCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Manufacturing Equipment', 'Automotive Chips', 'R&D'],
+                datasets: [{
+                    data: [70, 20, 10],
+                    backgroundColor: [palette.red, palette.dark_teal, palette.teal],
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, ...tooltipConfig, plugins: { ...tooltipConfig.plugins, legend: { position: 'bottom' } } }
+        });
+    }
+
+    const asiaCtx = document.getElementById('asiaChart');
+    if (asiaCtx) {
+        new Chart(asiaCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Advanced Foundry', 'Memory Chips', 'Chip Assembly'],
+                datasets: [{
+                    data: [65, 25, 10],
+                    backgroundColor: [palette.teal, palette.yellow, palette.dark_teal],
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, ...tooltipConfig, plugins: { ...tooltipConfig.plugins, legend: { position: 'bottom' } } }
+        });
+    }
+    
+    const marketGrowthCtx = document.getElementById('marketGrowthChart');
+    if(marketGrowthCtx) {
+        new Chart(marketGrowthCtx, {
+            type: 'line',
+            data: {
+                labels: ['2023', '2024', '2025', '2026', '2027', '2028', '2029', '2030'],
+                datasets: [{
+                    label: 'Global Semiconductor Market Revenue (USD Billions)',
+                    data: [520, 642, 710, 780, 850, 920, 980, 1050],
+                    fill: true,
+                    backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                    borderColor: palette.red,
+                    tension: 0.4,
+                    pointBackgroundColor: palette.red,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipConfig,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        ticks: { color: palette.text }
+                    },
+                    x: {
+                        ticks: { color: palette.text }
+                    }
+                }
+            }
+        });
+    }
+
+});
+</script>
+</body>
+</html>

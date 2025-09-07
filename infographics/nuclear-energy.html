@@ -1,0 +1,598 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The New Atomic Age: Investing in Nuclear Energy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .kpi-value {
+            font-weight: 900;
+            color: #00A1F0;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            padding-bottom: 2rem;
+            border-left: 2px solid #00C2E8;
+        }
+        .timeline-item:last-child {
+            border-left: 2px solid transparent;
+        }
+        .timeline-marker {
+            position: absolute;
+            top: 0;
+            left: -9px;
+            width: 16px;
+            height: 16px;
+            background-color: #00F0B5;
+            border-radius: 50%;
+            border: 3px solid #F0F9FF;
+        }        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Nuclear Energy for AI and Space.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#0079D9] to-[#00F0B5]">The New Atomic Age</h1>
+            <p class="mt-4 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">Powering the Future of AI and Space Exploration</p>
+        </header>
+
+        <section class="mb-12 p-8 bg-white rounded-xl shadow-lg">
+            <p class="text-center text-slate-700 md:text-lg mb-8">A convergence of technological ambition is creating unprecedented demand for clean, reliable, and powerful energy. The exponential growth of AI data centers and the dawn of a new space race are positioning nuclear energy as a critical component of future infrastructure, both on Earth and beyond.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
+                <div class="bg-slate-100 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-slate-700">AI's Energy Demand</h3>
+                    <p class="text-5xl kpi-value">2,000+</p>
+                    <p class="text-slate-600 mt-2">Terawatt-hours per year projected demand from AI, matching Japan's current usage.</p>
+                </div>
+                <div class="bg-slate-100 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-slate-700">The Lunar Mandate</h3>
+                    <p class="text-5xl kpi-value">2030</p>
+                    <p class="text-slate-600 mt-2">Target year for NASA to deploy a Fission Surface Power system on the Moon.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+             <h2 class="text-3xl font-bold text-center mb-2 text-[#0079D9]">Why Nuclear? The Clean Energy Powerhouse</h2>
+             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">Nuclear power offers a unique combination of reliability and zero-carbon emissions, making it an essential tool in the global energy transition and for powering ambitious, energy-intensive projects.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">A Cornerstone of Carbon-Free Power</h3>
+                    <p class="text-slate-600 text-center mb-4 text-sm">Nuclear energy is the largest source of clean power in the United States, providing a massive, consistent baseload of electricity without emitting greenhouse gases.</p>
+                    <div class="chart-container h-64 md:h-72"><canvas id="cleanEnergyChart"></canvas></div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Unmatched Reliability</h3>
+                     <p class="text-slate-600 text-center mb-4 text-sm">Capacity factor measures the percentage of time a power plant produces electricity. Nuclear's high capacity factor makes it the most dependable energy source available.</p>
+                    <div class="chart-container h-64 md:h-72"><canvas id="capacityFactorChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#0079D9]">The Nuclear Ecosystem: From Mine to Moon</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">The nuclear industry is a complex supply chain. Understanding its segments is key to identifying diverse investment opportunities, from raw material extraction to cutting-edge technology deployment in space.</p>
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                    <div class="flex-1 p-4 bg-slate-100 rounded-lg">
+                        <div class="text-2xl mb-2">â›ï¸</div>
+                        <h4 class="font-bold">Mining & Milling</h4>
+                        <p class="text-sm text-slate-600">Extracting and processing uranium ore.</p>
+                    </div>
+                    <div class="text-2xl font-bold text-slate-300 mx-2">â†’</div>
+                    <div class="flex-1 p-4 bg-slate-100 rounded-lg">
+                        <div class="text-2xl mb-2">ðŸ§ª</div>
+                        <h4 class="font-bold">Enrichment</h4>
+                        <p class="text-sm text-slate-600">Increasing U-235 concentration for fuel.</p>
+                    </div>
+                    <div class="text-2xl font-bold text-slate-300 mx-2">â†’</div>
+                     <div class="flex-1 p-4 bg-slate-100 rounded-lg">
+                        <div class="text-2xl mb-2">ðŸ­</div>
+                        <h4 class="font-bold">Fuel Fabrication</h4>
+                        <p class="text-sm text-slate-600">Creating fuel assemblies for reactors.</p>
+                    </div>
+                    <div class="text-2xl font-bold text-slate-300 mx-2">â†’</div>
+                    <div class="flex-1 p-4 bg-slate-100 rounded-lg">
+                        <div class="text-2xl mb-2">âš¡ï¸</div>
+                        <h4 class="font-bold">Power Generation</h4>
+                        <p class="text-sm text-slate-600">Operating reactors to produce electricity.</p>
+                    </div>
+                     <div class="text-2xl font-bold text-slate-300 mx-2">â†’</div>
+                    <div class="flex-1 p-4 bg-gradient-to-r from-[#00A1F0] to-[#00F0B5] rounded-lg text-white">
+                        <div class="text-2xl mb-2">ðŸš€</div>
+                        <h4 class="font-bold">Frontier Applications</h4>
+                        <p class="text-sm">Small Modular Reactors (SMRs) & Space Power.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#0079D9]">The Investment Universe: Key Players & ETFs</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">A diverse range of companies and funds offer exposure to the nuclear revival. They range from established giants in mining and utilities to agile innovators developing next-generation reactor technology.</p>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold text-center mb-4">Company Landscape Overview</h3>
+                <p class="text-slate-600 text-center mb-4 text-sm">This chart compares companies across the nuclear ecosystem. The bubble size represents relative market capitalization, providing a snapshot of the major players in each category.</p>
+                 <div class="chart-container h-96 md:h-[450px]"><canvas id="companyBubbleChart"></canvas></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h4 class="font-bold text-lg text-center">Uranium Miners & Producers</h4>
+                    <ul class="mt-4 space-y-3 text-sm">
+                        <li><strong class="text-[#0079D9]">Cameco (CCJ):</strong> One of the world's largest publicly traded uranium producers with top-tier mining assets.</li>
+                        <li><strong class="text-[#0079D9]">Kazatomprom (KAP):</strong> The world's largest producer of natural uranium, based in Kazakhstan.</li>
+                        <li><strong class="text-[#0079D9]">NexGen Energy (NXE):</strong> Developing the high-grade Arrow deposit, a significant future source of uranium.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h4 class="font-bold text-lg text-center">Reactor Tech & Services</h4>
+                    <ul class="mt-4 space-y-3 text-sm">
+                         <li><strong class="text-[#0079D9]">BWX Technologies (BWXT):</strong> Sole manufacturer of naval nuclear reactors for the U.S. Navy; a key player in space nuclear applications.</li>
+                        <li><strong class="text-[#0079D9]">Rolls-Royce (RYCEY):</strong> Leading the UK's development of Small Modular Reactors (SMRs) for grid-scale power.</li>
+                        <li><strong class="text-[#0079D9]">NuScale Power (SMR):</strong> A pure-play SMR company with the first design certified for use in the United States.</li>
+                    </ul>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h4 class="font-bold text-lg text-center">Utilities & Operators</h4>
+                    <ul class="mt-4 space-y-3 text-sm">
+                        <li><strong class="text-[#0079D9]">Constellation (CEG):</strong> The largest operator of nuclear power plants in the U.S., a major clean energy producer.</li>
+                         <li><strong class="text-[#0079D9]">Vistra (VST):</strong> Owns and operates the Comanche Peak nuclear plant and is expanding its zero-carbon portfolio.</li>
+                        <li><strong class="text-[#0079D9]">Southern Company (SO):</strong> Operates the new Vogtle units 3 & 4, the first new U.S. reactors in decades.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+                 <h3 class="text-xl font-bold text-center mb-4">Exchange-Traded Funds (ETFs)</h3>
+                 <p class="text-slate-600 text-center mb-4 text-sm">ETFs offer diversified exposure to the nuclear sector, reducing single-stock risk for retail investors.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div class="bg-slate-50 p-4 rounded-md">
+                        <strong class="text-lg text-[#0079D9]">URA</strong>
+                        <p class="text-sm">Global X Uranium ETF: Broad exposure across the full uranium mining and production cycle.</p>
+                    </div>
+                     <div class="bg-slate-50 p-4 rounded-md">
+                        <strong class="text-lg text-[#0079D9]">URNM</strong>
+                        <p class="text-sm">Sprott Uranium Miners ETF: Concentrated portfolio of uranium miners, developers, and explorers.</p>
+                    </div>
+                     <div class="bg-slate-50 p-4 rounded-md">
+                        <strong class="text-lg text-[#0079D9]">NLR</strong>
+                        <p class="text-sm">VanEck Nuclear Energy ETF: Diversified across miners, utilities, and reactor technology companies.</p>
+                    </div>
+                 </div>
+            </div>
+        </section>
+        
+        <section>
+             <h2 class="text-3xl font-bold text-center mb-2 text-[#0079D9]">The Final Frontier: Powering a Lunar Base</h2>
+             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">The new space race is not just about presence, but persistence. Sustainable lunar bases require a power source that is compact, reliable, and works without sunlight. Fission surface power is the leading solution, creating a new, high-stakes market for specialized nuclear technology.</p>
+             <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 max-w-2xl mx-auto">
+                <h3 class="text-xl font-bold text-center mb-6">Timeline to Lunar Power</h3>
+                <div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <h4 class="font-semibold">2022: Contracts Awarded</h4>
+                        <p class="text-sm text-slate-600">NASA awards contracts to companies like Lockheed Martin, Westinghouse, and IX (joint venture with Intuitive Machines and X-Energy) to develop initial designs for a 40-kilowatt class fission power system.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <h4 class="font-semibold">2025: Phase 2 Development</h4>
+                        <p class="text-sm text-slate-600">Selection of a primary contractor to build a flight-ready system for a demonstration on the Moon. Companies like BWXT are critical suppliers for specialized fuel.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <h4 class="font-semibold">2028: China's Lunar Reactor Plans</h4>
+                        <p class="text-sm text-slate-600">China announces its goal to have a nuclear reactor operating on the moon by 2028, intensifying the technological race.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <h4 class="font-semibold">Early 2030s: NASA Demonstration</h4>
+                        <p class="text-sm text-slate-600">Projected launch and deployment of NASA's Fission Surface Power system, paving the way for a sustainable human presence on the Moon.</p>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+    </main>
+    
+    <footer class="text-center p-8 mt-8 border-t border-slate-200">
+        <p class="text-xs text-slate-500">Disclaimer: This information is for educational purposes only and does not constitute financial advice. All investments involve risk. Please conduct your own research or consult a financial professional before making investment decisions.</p>
+    </footer>
+
+    <script>
+        const wrapLabel = (label, maxLength) => {
+            if (typeof label !== 'string' || label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const sharedChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                     labels: {
+                        padding: 15,
+                        boxWidth: 12,
+                        font: { size: 12 }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+        
+        function initCleanEnergyChart() {
+            const ctx = document.getElementById('cleanEnergyChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Nuclear', 'Wind', 'Hydro', 'Solar', 'Other'],
+                    datasets: [{
+                        label: 'U.S. Carbon-Free Electricity Generation',
+                        data: [48.5, 25.1, 13.7, 10.2, 2.5],
+                        backgroundColor: ['#0079D9', '#00A1F0', '#00C2E8', '#00E0D2', '#00F0B5'],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    ...sharedChartOptions,
+                    cutout: '60%',
+                }
+            });
+        }
+
+        function initCapacityFactorChart() {
+            const ctx = document.getElementById('capacityFactorChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Nuclear', 'Natural Gas', 'Coal', 'Wind', 'Solar'],
+                    datasets: [{
+                        label: 'Capacity Factor (%)',
+                        data: [92.7, 54.4, 49.3, 36.1, 24.6],
+                        backgroundColor: '#00A1F0',
+                        borderColor: '#0079D9',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    ...sharedChartOptions,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#e2e8f0'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%'
+                                }
+                            }
+                        },
+                        x: {
+                             grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    return `Capacity Factor: ${context.raw}%`;
+                                },
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function initCompanyBubbleChart() {
+            const ctx = document.getElementById('companyBubbleChart').getContext('2d');
+            const rawLabels = [
+                'Cameco (CCJ)', 'Kazatomprom (KAP)', 'Constellation (CEG)', 'BWX Technologies (BWXT)', 
+                'NuScale Power (SMR)', 'Rolls-Royce (RYCEY)', 'Southern Company (SO)', 'NexGen Energy (NXE)'
+            ];
+            const processedLabels = rawLabels.map(label => wrapLabel(label, 16));
+
+            new Chart(ctx, {
+                type: 'bubble',
+                data: {
+                    labels: processedLabels,
+                    datasets: [{
+                        label: 'Miners',
+                        data: [
+                            {x: 1, y: 7, r: 25}, // Cameco
+                            {x: 1.2, y: 8, r: 20}, // Kazatomprom
+                            {x: 1.1, y: 5, r: 12}  // NexGen
+                        ],
+                        backgroundColor: '#0079D9'
+                    }, {
+                        label: 'Tech & Services',
+                        data: [
+                            {x: 2, y: 9, r: 15}, // BWXT
+                            {x: 2.1, y: 6, r: 8}, // NuScale
+                            {x: 2.2, y: 7.5, r: 18}  // Rolls-Royce
+                        ],
+                        backgroundColor: '#00C2E8'
+                    }, {
+                        label: 'Utilities',
+                        data: [
+                           {x: 3, y: 8.5, r: 35}, // Constellation
+                           {x: 3.2, y: 7, r: 30}   // Southern Co
+                        ],
+                        backgroundColor: '#00F0B5'
+                    }]
+                },
+                options: {
+                    ...sharedChartOptions,
+                     scales: {
+                        y: {
+                            display: false,
+                        },
+                        x: {
+                            display: true,
+                            ticks: {
+                                callback: function(value, index, values) {
+                                    const labels = ['Miners', 'Technology', 'Utilities'];
+                                    if (value >= 1 && value < 2) return labels[0];
+                                    if (value >= 2 && value < 3) return labels[1];
+                                    if (value >= 3 && value < 4) return labels[2];
+                                }
+                            },
+                             grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...sharedChartOptions.plugins,
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback,
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    const originalLabel = Array.isArray(context.chart.data.labels[context.dataIndex]) ? 
+                                        context.chart.data.labels[context.dataIndex].join(' ') :
+                                        context.chart.data.labels[context.dataIndex];
+                                    label += originalLabel;
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCleanEnergyChart();
+            initCapacityFactorChart();
+            initCompanyBubbleChart();
+        });
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,484 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Metaverse: 2025 Investment Outlook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Metaverse Investment_ Reality vs. Hype.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-black text-[#00449E] tracking-tight">The Metaverse: 2025 Investment Outlook</h1>
+            <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">From Hype Cycle to a More Grounded Reality</p>
+        </header>
+
+        <section id="hype-cycle" class="mb-20">
+            <div class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold text-[#005BC6] mb-4">The Great Reset</h2>
+                        <p class="text-lg text-gray-700 mb-4">
+                            The initial Metaverse boom of 2021-2022, fueled by speculative fervor, has given way to a period of consolidation. The narrative has pivoted sharply towards Generative AI, which captured the market's attention and investment. However, this shift has cleared the path for sustainable, utility-driven development in the virtual space, away from the noise of the hype cycle.
+                        </p>
+                        <p class="text-gray-600">
+                            The chart opposite illustrates the dramatic shift in public interest, with search queries for "Generative AI" eclipsing "Metaverse" since late 2022. This represents a crucial market recalibration, forcing metaverse projects to focus on tangible value rather than abstract promises.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="chart-container">
+                            <canvas id="hypeCycleChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="failures" class="mb-20">
+            <h2 class="text-4xl font-bold text-center text-[#005BC6] mb-8">Why the First Wave Stumbled</h2>
+            <p class="text-center text-lg text-gray-600 max-w-4xl mx-auto mb-12">Early decentralized platforms failed to achieve mass adoption due to several critical barriers that alienated mainstream users.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl mb-4 text-[#0072F0]">ðŸ–¥ï¸</div>
+                    <h3 class="text-xl font-bold mb-2">Hardware Hurdles</h3>
+                    <p class="text-gray-600">Expensive, clunky, and isolating VR headsets created a high barrier to entry. Most users were not willing to invest in specialized hardware for nascent experiences.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl mb-4 text-[#0072F0]">ðŸ‘»</div>
+                    <h3 class="text-xl font-bold mb-2">Content Vacuum</h3>
+                    <p class="text-gray-600">Many platforms felt like "ghost towns." They lacked compelling, engaging content or gameplay loops to retain users beyond initial curiosity.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl mb-4 text-[#0072F0]">ðŸ§±</div>
+                    <h3 class="text-xl font-bold mb-2">Walled Ecosystems</h3>
+                    <p class="text-gray-600">A lack of interoperability meant assets and identities were trapped within single platforms, betraying the core promise of a unified, open metaverse.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl mb-4 text-[#0072F0]">ðŸ’¸</div>
+                    <h3 class="text-xl font-bold mb-2">Speculation Over UX</h3>
+                    <p class="text-gray-600">The primary focus on NFT land sales and tokenomics overshadowed the development of a fun and intuitive user experience (UX).</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="proto-metaverse" class="mb-20">
+             <div class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                     <div>
+                        <div class="chart-container">
+                            <canvas id="mauChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="order-first lg:order-last">
+                        <h2 class="text-3xl font-bold text-[#005BC6] mb-4">The Real Metaverse is Already Here</h2>
+                        <p class="text-lg text-gray-700 mb-4">
+                           While decentralized worlds struggled, gaming platforms quietly became the "proto-metaverses" for hundreds of millions. Platforms like Roblox, Fortnite, and Minecraft have built what early metaverse projects lacked: massive, engaged communities.
+                        </p>
+                        <p class="text-gray-600">
+                           The user base comparison is stark. These platforms succeed by prioritizing accessibility, social interaction, and robust creator economies, proving that a successful virtual world is built on people and experiences, not just technology or tokens.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="growth-drivers" class="mb-20">
+            <h2 class="text-4xl font-bold text-center text-[#005BC6] mb-12">The Path to Revival: Key Growth Drivers</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-[#0072F0]">ðŸ¤– AI Integration</h3>
+                    <p class="text-gray-600">Generative AI is the catalyst. It will enable intelligent NPCs, dynamic content creation, and personalized user experiences, populating virtual worlds with life and purpose at an unprecedented scale.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-[#0072F0]">ðŸ‘“ Hardware Evolution</h3>
+                    <p class="text-gray-600">The introduction of devices like Apple's Vision Pro, and subsequent competition, will drive the development of lighter, more powerful, and more socially acceptable AR/VR hardware, lowering the barrier to entry.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-[#0072F0]">ðŸ­ Enterprise Adoption</h3>
+                    <p class="text-gray-600">The "Industrial Metaverse" offers immediate ROI. Businesses are adopting digital twins, collaborative design platforms, and training simulations, creating a stable, value-driven foundation for the ecosystem.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-[#0072F0]">ðŸ”— Interoperability Standards</h3>
+                    <p class="text-gray-600">Groups like the Metaverse Standards Forum are making slow but steady progress on open standards. True interoperability for avatars and assets will unlock exponential network effects, creating a true "metaverse."</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="investing" class="mb-20">
+            <h2 class="text-4xl font-bold text-center text-[#005BC6] mb-12">A Pragmatic Guide to Metaverse Investing</h2>
+            <p class="text-center text-lg text-gray-600 max-w-4xl mx-auto mb-12">The investment landscape has matured. Opportunities now exist across the risk spectrum, from foundational tech to high-growth platforms. Below is a breakdown of key assets and their strategic rationale.</p>
+            <div class="bg-white rounded-lg shadow-xl overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b-2 border-gray-200">
+                        <tr>
+                            <th class="p-4 text-sm font-semibold text-gray-600 tracking-wider">Category</th>
+                            <th class="p-4 text-sm font-semibold text-gray-600 tracking-wider">Asset (Symbol)</th>
+                            <th class="p-4 text-sm font-semibold text-gray-600 tracking-wider">Rationale</th>
+                            <th class="p-4 text-sm font-semibold text-gray-600 tracking-wider">Speculation Meter</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4 font-medium text-gray-800">Picks & Shovels</td>
+                            <td class="p-4 text-gray-700">NVIDIA (NVDA)</td>
+                            <td class="p-4 text-gray-600 text-sm">Powers the GPUs and AI chips essential for rendering complex virtual worlds and training AI models that will populate them. A foundational play.</td>
+                            <td class="p-4"><div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-[#66A9FF] h-4 rounded-full" style="width: 25%"></div></div></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                             <td class="p-4 font-medium text-gray-800">Picks & Shovels</td>
+                            <td class="p-4 text-gray-700">Metaverse ETF (METV)</td>
+                            <td class="p-4 text-gray-600 text-sm">A diversified basket of public companies across the metaverse value chain, including hardware, software, platforms, and content. Reduces single-company risk.</td>
+                            <td class="p-4"><div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-[#338DFF] h-4 rounded-full" style="width: 40%"></div></div></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                             <td class="p-4 font-medium text-gray-800">Platforms</td>
+                            <td class="p-4 text-gray-700">Roblox (RBLX)</td>
+                            <td class="p-4 text-gray-600 text-sm">A dominant proto-metaverse with a massive engaged user base and a thriving creator economy. A direct play on an existing virtual world.</td>
+                             <td class="p-4"><div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-[#0072F0] h-4 rounded-full" style="width: 60%"></div></div></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                             <td class="p-4 font-medium text-gray-800">Platforms</td>
+                            <td class="p-4 text-gray-700">Unity Software (U)</td>
+                            <td class="p-4 text-gray-600 text-sm">A leading real-time 3D development platform used to create a huge percentage of AR/VR and gaming experiences. Essential tooling for creators.</td>
+                           <td class="p-4"><div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-[#005BC6] h-4 rounded-full" style="width: 65%"></div></div></td>
+                        </tr>
+                         <tr class="hover:bg-gray-50">
+                             <td class="p-4 font-medium text-gray-800">Open Metaverse</td>
+                            <td class="p-4 text-gray-700">Immutable (IMX)</td>
+                            <td class="p-4 text-gray-600 text-sm">A Layer-2 scaling solution for NFTs on Ethereum, focused on gaming. Aims to solve the high fees and slow transactions that hindered early crypto games.</td>
+                            <td class="p-4"><div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-[#00449E] h-4 rounded-full" style="width: 90%"></div></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="case-studies">
+            <h2 class="text-4xl font-bold text-center text-[#005BC6] mb-12">Case Studies: Lessons from the Frontier</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-[#0072F0]">NVIDIA Omniverse</h3>
+                    <p class="text-gray-700 mb-4">A platform for connecting and building 3D tools and applications. It is used by industries for creating digital twins of factories, warehouses, and cities to run simulations before deploying real-world assets.</p>
+                    <div class="bg-blue-50 border-l-4 border-[#0072F0] p-4 rounded-r-lg">
+                        <p class="font-semibold text-blue-800">Lesson Learned:</p>
+                        <p class="text-blue-700">The industrial metaverse has clear, immediate ROI and is driving adoption from major corporations, providing a stable foundation for the technology.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-[#0072F0]">Epic Games (Fortnite)</h3>
+                    <p class="text-gray-700 mb-4">Beyond a game, Fortnite is a social hub that hosts massive live events like concerts and movie premieres. Its Unreal Engine is a foundational tool for creating high-fidelity virtual experiences across the industry.</p>
+                    <div class="bg-blue-50 border-l-4 border-[#0072F0] p-4 rounded-r-lg">
+                        <p class="font-semibold text-blue-800">Lesson Learned:</p>
+                        <p class="text-blue-700">Shared social experiences and empowering creators with powerful, accessible tools are the most effective drivers of massive user engagement.</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-[#0072F0]">Roblox</h3>
+                    <p class="text-gray-700 mb-4">A platform built entirely on user-generated content (UGC). Millions of developers create and monetize games and experiences, resulting in an endlessly diverse and evolving world that attracts hundreds of millions of users.</p>
+                    <div class="bg-blue-50 border-l-4 border-[#0072F0] p-4 rounded-r-lg">
+                        <p class="font-semibold text-blue-800">Lesson Learned:</p>
+                        <p class="text-blue-700">A thriving creator economy is the ultimate engine for content. Empowering users to build and profit is the most scalable way to create a vibrant virtual world.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="text-center py-8">
+        <p class="text-gray-500">&copy; 2025 Metaverse Research Group. For educational purposes only.</p>
+    </footer>
+
+    <script>
+        const brilliantBlues = ['#00449E', '#005BC6', '#0072F0', '#338DFF', '#66A9FF'];
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const processLabels = (labels) => {
+            return labels.map(label => {
+                if (label.length > 16) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + ' ' + word).trim().length > 16) {
+                            lines.push(currentLine.trim());
+                            currentLine = word;
+                        } else {
+                            currentLine = (currentLine + ' ' + word).trim();
+                        }
+                    });
+                    if (currentLine) {
+                        lines.push(currentLine.trim());
+                    }
+                    return lines;
+                }
+                return label;
+            });
+        };
+
+        const hypeCtx = document.getElementById('hypeCycleChart').getContext('2d');
+        new Chart(hypeCtx, {
+            type: 'line',
+            data: {
+                labels: ['Q4 21', 'Q1 22', 'Q2 22', 'Q3 22', 'Q4 22', 'Q1 23', 'Q2 23', 'Q3 23', 'Q4 23', 'Q1 24', 'Q2 24', 'Q3 24', 'Q4 24', 'Q1 25', 'Q2 25'],
+                datasets: [{
+                    label: 'Interest in "Metaverse"',
+                    data: [80, 95, 100, 85, 70, 50, 40, 35, 30, 28, 25, 24, 22, 21, 20],
+                    borderColor: brilliantBlues[2],
+                    backgroundColor: brilliantBlues[2] + '33',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Interest in "Generative AI"',
+                    data: [5, 6, 7, 8, 20, 55, 70, 80, 85, 90, 92, 95, 98, 100, 99],
+                    borderColor: brilliantBlues[0],
+                    backgroundColor: brilliantBlues[0] + '33',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Relative Search Interest (0-100)' }
+                    }
+                },
+                ...tooltipTitleCallback
+            }
+        });
+
+        const mauCtx = document.getElementById('mauChart').getContext('2d');
+        const mauLabels = processLabels(['Roblox', 'Fortnite', 'Minecraft', 'Decentraland', 'The Sandbox']);
+        new Chart(mauCtx, {
+            type: 'bar',
+            data: {
+                labels: mauLabels,
+                datasets: [{
+                    label: 'Monthly Active Users (in Millions)',
+                    data: [310, 240, 170, 0.5, 0.3],
+                    backgroundColor: [brilliantBlues[1], brilliantBlues[2], brilliantBlues[3], brilliantBlues[4], brilliantBlues[4]],
+                    borderColor: brilliantBlues[0],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                 indexAxis: 'y',
+                scales: {
+                     x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Users (Millions)' }
+                    }
+                },
+                ...tooltipTitleCallback
+            }
+        });
+    </script>
+</body>
+</html>
+

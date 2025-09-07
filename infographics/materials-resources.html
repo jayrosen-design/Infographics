@@ -1,0 +1,526 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investing in Tomorrow: The Materials & Resources Revolution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Investing in Future Materials and Resources.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-3xl font-bold text-gray-900">Investing in Tomorrow</h1>
+            <p class="text-md text-gray-600">The Materials & Resources Revolution</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="intro" class="text-center mb-12">
+            <h2 class="text-4xl font-extrabold text-[#FF4E50] mb-4">The Foundation of the Future</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-700 mb-6">The next trillion-dollar companies won't just write code; they'll build the physical world of tomorrow. The demand for advanced materials and critical resources is exploding due to tectonic shifts in technology like AI, electric vehicles, and clean energy. This has created a massive, under-the-radar investment opportunity for those who look beyond the digital frontier.</p>
+            <div class="bg-white rounded-lg shadow-xl p-8 inline-block">
+                <p class="text-2xl font-semibold text-gray-500">Projected Advanced Materials Market by 2030</p>
+                <p class="text-7xl font-black text-[#FC913A]">$2.5 Trillion</p>
+            </div>
+        </section>
+
+        <section id="megatrends" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2">Megatrends Driving Unprecedented Demand</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-700 mb-8">Three global shifts are converging, creating a super-cycle for specific materials and resources. Understanding these drivers is key to identifying the most promising investment areas.</p>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-center">
+                <div class="w-full md:w-1/4 p-4">
+                    <h3 class="text-xl font-bold text-[#FF4E50] mb-2">Green Energy Transition</h3>
+                    <p>Wind turbines, solar panels, and grid-scale batteries require vast amounts of copper, rare earth magnets, and silicon.</p>
+                </div>
+                <div class="text-4xl text-gray-400 font-thin">&rarr;</div>
+                <div class="w-full md:w-2/4 p-6 bg-white rounded-lg shadow-lg border-2 border-[#FC913A]">
+                    <h3 class="text-2xl font-bold mb-2">CRITICAL MATERIALS</h3>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <span class="bg-[#FF4E50] text-white px-3 py-1 rounded-full text-sm">Lithium</span>
+                        <span class="bg-[#FC913A] text-white px-3 py-1 rounded-full text-sm">Cobalt</span>
+                        <span class="bg-[#F9D423] text-gray-800 px-3 py-1 rounded-full text-sm">Graphene</span>
+                        <span class="bg-[#E1F5C4] text-gray-800 px-3 py-1 rounded-full text-sm">Neodymium</span>
+                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Copper</span>
+                    </div>
+                </div>
+                <div class="text-4xl text-gray-400 font-thin">&larr;</div>
+                <div class="w-full md:w-1/4 p-4">
+                    <h3 class="text-xl font-bold text-[#FF4E50] mb-2">EV & AI Revolution</h3>
+                    <p>High-capacity batteries, powerful lightweight motors, and next-gen semiconductors are fundamentally materials science challenges.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold mb-4">Breakthrough: Graphene & 2D Materials</h3>
+                <p class="text-gray-700 mb-4">Graphene, a single layer of carbon atoms, is 200 times stronger than steel and a superb conductor. Its potential applications in composites, electronics, and energy storage are transformative, promising to disrupt multiple industries.</p>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="grapheneChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold mb-4">The New Oil: Lithium Demand</h3>
+                 <p class="text-gray-700 mb-4">Fueled by the EV boom, demand for lithium, the cornerstone of modern batteries, is forecasted to grow exponentially. Securing a stable supply is now a top priority for nations and corporations alike, making lithium miners and refiners a critical investment.</p>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="lithiumDemandChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold mb-4 text-center">Inside an EV Battery: A Mineral Cocktail</h3>
+                <p class="text-gray-700 mb-4 text-center max-w-2xl mx-auto">The average high-performance EV battery is a complex assembly of critical minerals. While lithium gets the headlines, nickel and cobalt play crucial roles in energy density and stability, and graphite forms the anode. This diverse need creates a web of investment opportunities across the battery supply chain.</p>
+                 <div class="chart-container h-80 md:h-96">
+                    <canvas id="batteryCompositionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold mb-4">Risk vs. Reward Landscape</h3>
+                <p class="text-gray-700 mb-4">Investing in this sector involves navigating a spectrum of risk. Early-stage material science ventures offer high rewards but long adoption times, while established mineral producers provide more stability. This chart maps key technologies by their potential market impact and estimated time to mainstream adoption.</p>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="riskRewardChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold mb-4">Investment Pathways</h3>
+                <p class="text-gray-700 mb-4">Investors can gain exposure through individual stocks of innovators and miners, or through diversified ETFs that track these specific themes. Each approach carries its own risk-reward profile.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="p-3 font-semibold">Asset (Ticker)</th>
+                                <th class="p-3 font-semibold">Focus</th>
+                                <th class="p-3 font-semibold">Term</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-3 font-medium">Albemarle (ALB)</td>
+                                <td class="p-3">Lithium Production</td>
+                                <td class="p-3"><span class="bg-[#FC913A] text-white px-2 py-1 rounded">Mid/Long</span></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-3 font-medium">MP Materials (MP)</td>
+                                <td class="p-3">Rare Earth Mining</td>
+                                <td class="p-3"><span class="bg-[#FC913A] text-white px-2 py-1 rounded">Mid/Long</span></td>
+                            </tr>
+                             <tr class="border-b">
+                                <td class="p-3 font-medium">QuantumScape (QS)</td>
+                                <td class="p-3">Solid-State Batteries</td>
+                                <td class="p-3"><span class="bg-[#FF4E50] text-white px-2 py-1 rounded">Very Long</span></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-3 font-medium">LIT ETF</td>
+                                <td class="p-3">Lithium & Battery Tech</td>
+                                <td class="p-3"><span class="bg-[#F9D423] text-gray-800 px-2 py-1 rounded">Mid-Term</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">REMX ETF</td>
+                                <td class="p-3">Rare Earth/Strategic Metals</td>
+                                <td class="p-3"><span class="bg-[#F9D423] text-gray-800 px-2 py-1 rounded">Mid-Term</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <section id="conclusion" class="text-center mt-12">
+            <h2 class="text-3xl font-bold text-center mb-4">Final Perspective</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-700">Investing in the materials and resources that will build our future is a long-term thesis on the physical world's innovation. While volatility and technological hurdles are real, the foundational role these elements play in every major technological trend provides a compelling case for massive growth potential. Diligent research into the specific companies and supply chains is paramount.</p>
+        </section>
+
+    </main>
+
+    <footer class="bg-white mt-12 py-6">
+        <div class="container mx-auto text-center text-gray-500">
+            <p>&copy; 2025 Market Insights. For informational purposes only. Not financial advice.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const processLabels = (labels) => {
+                return labels.map(label => {
+                    if (label.length > 16) {
+                        const words = label.split(' ');
+                        const newLabel = [];
+                        let line = '';
+                        words.forEach(word => {
+                            if ((line + word).length > 16) {
+                                newLabel.push(line.trim());
+                                line = '';
+                            }
+                            line += word + ' ';
+                        });
+                        newLabel.push(line.trim());
+                        return newLabel;
+                    }
+                    return label;
+                });
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            const sharedChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#374151',
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        },
+                        bodyFont: {
+                            family: "'Inter', sans-serif"
+                        },
+                        titleFont: {
+                            family: "'Inter', sans-serif"
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: {
+                            color: '#4B5563',
+                             font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        },
+                        grid: {
+                            color: '#E5E7EB'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#4B5563',
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            };
+            
+            const CHART_COLORS = {
+                red: 'rgba(255, 78, 80, 0.7)',
+                orange: 'rgba(252, 145, 58, 0.7)',
+                yellow: 'rgba(249, 212, 35, 0.7)',
+                lightGreen: 'rgba(225, 245, 196, 0.7)',
+                paleGreen: 'rgba(237, 229, 116, 0.7)'
+            };
+            const CHART_COLORS_SOLID = {
+                red: 'rgba(255, 78, 80, 1)',
+                orange: 'rgba(252, 145, 58, 1)',
+                yellow: 'rgba(249, 212, 35, 1)',
+                lightGreen: 'rgba(225, 245, 196, 1)',
+                paleGreen: 'rgba(237, 229, 116, 1)'
+            };
+
+
+            const grapheneCtx = document.getElementById('grapheneChart')?.getContext('2d');
+            if (grapheneCtx) {
+                new Chart(grapheneCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Tensile Strength', 'Conductivity'],
+                        datasets: [{
+                            label: 'Graphene',
+                            data: [130, 6000],
+                            backgroundColor: CHART_COLORS.red,
+                            borderColor: CHART_COLORS_SOLID.red,
+                            borderWidth: 1
+                        }, {
+                            label: 'Structural Steel / Copper',
+                            data: [0.4, 0.06],
+                            backgroundColor: CHART_COLORS.orange,
+                            borderColor: CHART_COLORS_SOLID.orange,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: { ...sharedChartOptions, scales: { ...sharedChartOptions.scales, y: { ...sharedChartOptions.scales.y, type: 'logarithmic', title: { display: true, text: 'Relative Value (Log Scale)' } } } }
+                });
+            }
+
+            const lithiumDemandCtx = document.getElementById('lithiumDemandChart')?.getContext('2d');
+            if (lithiumDemandCtx) {
+                new Chart(lithiumDemandCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2020', '2022', '2024', '2026', '2028', '2030'],
+                        datasets: [{
+                            label: 'Global Lithium Demand',
+                            data: [350, 700, 1200, 1800, 2500, 3800],
+                            fill: true,
+                            backgroundColor: CHART_COLORS.orange,
+                            borderColor: CHART_COLORS_SOLID.orange,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { ...sharedChartOptions, scales: { ...sharedChartOptions.scales, y: { ...sharedChartOptions.scales.y, title: { display: true, text: 'Kilotons (kt)' } } } }
+                });
+            }
+
+            const batteryCompositionCtx = document.getElementById('batteryCompositionChart')?.getContext('2d');
+            if (batteryCompositionCtx) {
+                new Chart(batteryCompositionCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Graphite (Anode)', 'Lithium', 'Nickel', 'Cobalt', 'Manganese', 'Other'],
+                        datasets: [{
+                            label: 'Composition %',
+                            data: [25, 11, 20, 10, 8, 26],
+                            backgroundColor: Object.values(CHART_COLORS),
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: { ...sharedChartOptions, scales: {} }
+                });
+            }
+
+            const riskRewardCtx = document.getElementById('riskRewardChart')?.getContext('2d');
+            if (riskRewardCtx) {
+                new Chart(riskRewardCtx, {
+                    type: 'bubble',
+                    data: {
+                        datasets: [{
+                            label: 'Graphene Applications',
+                            data: [{ x: 10, y: 8, r: 15 }],
+                            backgroundColor: CHART_COLORS.red
+                        }, {
+                            label: 'Solid-State Batteries',
+                            data: [{ x: 7, y: 9, r: 25 }],
+                            backgroundColor: CHART_COLORS.orange
+                        }, {
+                            label: 'Perovskite Solar',
+                            data: [{ x: 5, y: 6, r: 18 }],
+                            backgroundColor: CHART_COLORS.yellow
+                        }, {
+                            label: 'Lithium Extraction Tech',
+                            data: [{ x: 3, y: 7, r: 22 }],
+                            backgroundColor: CHART_COLORS.lightGreen
+                        }]
+                    },
+                    options: {
+                        ...sharedChartOptions,
+                        scales: {
+                            y: { title: { display: true, text: 'Potential Market Impact (1-10)' } },
+                            x: { title: { display: true, text: 'Years to Mainstream Adoption' } }
+                        }
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
+

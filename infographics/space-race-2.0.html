@@ -1,0 +1,668 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Race 2.0: An Investor's Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic & Playful -->
+    <!-- Confirmed: No Mermaid JS or SVG used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .kpi-card {
+            background-color: #9B5DE5;
+            color: white;
+        }
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: #00CCBF;
+        }
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 1rem 2rem;
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 4rem;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 4rem;
+        }
+        .timeline-content {
+            position: relative;
+            background-color: white;
+            border-left: 4px solid;
+        }
+        .timeline-item:nth-child(odd) .timeline-content {
+            text-align: right;
+            border-color: #F15BB5;
+        }
+        .timeline-item:nth-child(even) .timeline-content {
+            text-align: left;
+            border-color: #00F5D4;
+        }
+        .timeline-dot {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #FEE440;
+            border: 4px solid #00CCBF;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        .flowchart-node {
+            border: 2px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .flowchart-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .flowchart-arrow {
+            font-size: 2.5rem;
+            line-height: 1;
+            color: #9B5DE5;
+        }        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50">    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Space Race 2.0 Investment Research.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-3xl font-bold text-gray-800 tracking-tight">Space Race 2.0: An Investor's Guide</h1>
+            <p class="text-gray-600 mt-1">Navigating the Trillion-Dollar Lunar Gold Rush</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <section class="md:col-span-2 lg:col-span-3 bg-white rounded-lg shadow-lg p-8 text-center">
+                <h2 class="text-4xl font-extrabold text-[#9B5DE5] mb-4">The New Frontier is Here</h2>
+                <p class="max-w-4xl mx-auto text-lg text-gray-700 mb-6">A new global space race is accelerating, with the USA and China targeting crewed lunar missions and permanent bases by 2030. This isn't just about flags and footprints; it's about establishing economic dominance through lunar resources, nuclear power, and advanced technology. For retail investors, this geopolitical contest unlocks a universe of opportunities far beyond traditional aerospace.</p>
+                <div class="kpi-card rounded-lg p-8">
+                    <p class="text-2xl font-semibold mb-2">Projected Global Space Economy by 2030</p>
+                    <p class="text-7xl font-black tracking-tighter">$1.5 Trillion</p>
+                </div>
+            </section>
+
+            <section class="md:col-span-2 lg:col-span-3 bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Mapping the Lunar Gold Rush</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">The path to the moon is paved with critical missions and milestones. Understanding this timeline is key to identifying investment catalysts. Both national pride and strategic advantage are at stake, driving massive government and private investment into the sector.</p>
+                <div class="timeline hidden md:block">
+                    <div class="timeline-item">
+                        <div class="timeline-content rounded-lg p-4 shadow-md border-l-4">
+                            <h3 class="font-bold text-lg text-[#F15BB5]">USA: Artemis II</h3>
+                            <p class="text-sm text-gray-600">First crewed lunar flyby since Apollo.</p>
+                            <time class="text-xs font-bold text-gray-500">2025</time>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content rounded-lg p-4 shadow-md border-l-4">
+                            <h3 class="font-bold text-lg text-[#00F5D4]">China: Chang'e 7</h3>
+                            <p class="text-sm text-gray-600">Robotic exploration of the lunar south pole.</p>
+                            <time class="text-xs font-bold text-gray-500">2026</time>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content rounded-lg p-4 shadow-md border-l-4">
+                            <h3 class="font-bold text-lg text-[#F15BB5]">USA: Artemis III</h3>
+                            <p class="text-sm text-gray-600">Target for first crewed lunar landing of the 21st century.</p>
+                            <time class="text-xs font-bold text-gray-500">2027</time>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content rounded-lg p-4 shadow-md border-l-4">
+                            <h3 class="font-bold text-lg text-[#00F5D4]">China: Chang'e 8</h3>
+                            <p class="text-sm text-gray-600">Test in-situ resource utilization (ISRU) technology.</p>
+                            <time class="text-xs font-bold text-gray-500">2028</time>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                     <div class="timeline-item">
+                        <div class="timeline-content rounded-lg p-4 shadow-md border-l-4">
+                            <h3 class="font-bold text-lg text-[#F15BB5]">USA/International: Lunar Gateway</h3>
+                            <p class="text-sm text-gray-600">Begin assembly of the first space station in lunar orbit.</p>
+                            <time class="text-xs font-bold text-gray-500">2028-2029</time>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content rounded-lg p-4 shadow-md border-l-4">
+                            <h3 class="font-bold text-lg text-[#00F5D4]">China: Crewed Landing</h3>
+                            <p class="text-sm text-gray-600">Projected first crewed lunar landing for China.</p>
+                            <time class="text-xs font-bold text-gray-500">~2030</time>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                </div>
+                 <div class="md:hidden space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md border-l-4 border-[#F15BB5]">
+                        <h3 class="font-bold text-lg text-[#F15BB5]">USA: Artemis II (2025)</h3>
+                        <p class="text-sm text-gray-600">First crewed lunar flyby since Apollo.</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md border-l-4 border-[#00F5D4]">
+                        <h3 class="font-bold text-lg text-[#00F5D4]">China: Chang'e 7 (2026)</h3>
+                        <p class="text-sm text-gray-600">Robotic exploration of the lunar south pole.</p>
+                    </div>
+                 </div>
+            </section>
+
+            <section class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Current Space Economy</h2>
+                <p class="text-gray-600 mb-6">While lunar missions grab headlines, the satellite industry currently dominates the space economy. This provides a stable foundation and critical infrastructure for future deep space exploration. Investors should recognize both the foundational satellite market and the high-growth exploration sector.</p>
+                <div class="chart-container">
+                    <canvas id="marketBreakdownChart"></canvas>
+                </div>
+            </section>
+            
+            <section class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">ETF Focus Comparison</h2>
+                <p class="text-gray-600 mb-6">Space ETFs offer diversified exposure. However, their strategies differ significantly. This comparison highlights the portfolio focus of two major space ETFs, helping you align an investment with your specific thesis, whether it's on established defense contractors or emerging commercial launch providers.</p>
+                <div class="chart-container">
+                    <canvas id="etfRadarChart"></canvas>
+                </div>
+            </section>
+
+            <section class="md:col-span-2 lg:col-span-3 bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">The Investment Ecosystem</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Capital flows from government agencies down a complex value chain. Understanding this structure reveals opportunities not just in vehicle manufacturing, but in the critical subsystems and ground support that make missions possible.</p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-center">
+                    <div class="flowchart-node bg-white p-4 rounded-lg shadow-md w-full md:w-1/4" style="border-color: #9B5DE5;">
+                        <h3 class="font-bold text-[#9B5DE5]">Government Funding</h3>
+                        <p class="text-sm text-gray-600">NASA, DoD, NRO</p>
+                    </div>
+                    <div class="flowchart-arrow hidden md:block">&rightarrow;</div>
+                    <div class="flowchart-arrow md:hidden">&darr;</div>
+                    <div class="flowchart-node bg-white p-4 rounded-lg shadow-md w-full md:w-1/4" style="border-color: #F15BB5;">
+                        <h3 class="font-bold text-[#F15BB5]">Prime Contractors</h3>
+                        <p class="text-sm text-gray-600">Lockheed (LMT), Northrop (NOC)</p>
+                    </div>
+                     <div class="flowchart-arrow hidden md:block">&rightarrow;</div>
+                     <div class="flowchart-arrow md:hidden">&darr;</div>
+                     <div class="flex flex-col gap-4 w-full md:w-1/2">
+                        <div class="flowchart-node bg-white p-4 rounded-lg shadow-md w-full" style="border-color: #00F5D4;">
+                           <h3 class="font-bold text-[#00F5D4]">Launch & Satellites</h3>
+                           <p class="text-sm text-gray-600">Rocket Lab (RKLB), Viasat (VSAT)</p>
+                        </div>
+                        <div class="flowchart-node bg-white p-4 rounded-lg shadow-md w-full" style="border-color: #FEE440;">
+                           <h3 class="font-bold text-[#FEE440]">Enabling & Ancillary Tech</h3>
+                           <p class="text-sm text-gray-600">BWX Tech (BWXT), Caterpillar (CAT)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lg:col-span-2 bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Company Comparison: Primes vs. Pure-Plays</h2>
+                <p class="text-gray-600 mb-6">The space sector features established defense giants (Primes) and agile, space-focused companies (Pure-Plays). Primes offer stability and deep government ties, while Pure-Plays present higher growth potential and innovation risk. This chart compares market capitalization as a measure of size and stability.</p>
+                <div class="chart-container h-96 max-h-[500px]">
+                    <canvas id="companyComparisonChart"></canvas>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-lg shadow-lg p-8">
+                 <h2 class="text-2xl font-bold text-gray-800 mb-2">Ancillary Sector Opportunities</h2>
+                 <p class="text-gray-600 mb-6">A sustainable lunar presence requires more than just rockets. It demands power, construction, and resource extraction. This chart visualizes ancillary companies, plotting their direct relevance to lunar operations against their potential for growth from space activities. Bubble size indicates relative market cap.</p>
+                <div class="chart-container">
+                    <canvas id="ancillaryBubbleChart"></canvas>
+                </div>
+            </section>
+            
+            <footer class="md:col-span-2 lg:col-span-3 text-center text-gray-500 text-sm p-4">
+                <p>Disclaimer: This infographic is for informational purposes only and does not constitute financial advice. All investments carry risk. Data is illustrative and sourced from public domain estimates as of Q3 2025.</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const energeticPalette = {
+                purple: '#9B5DE5',
+                pink: '#F15BB5',
+                yellow: '#FEE440',
+                cyan: '#00F5D4',
+                teal: '#00CCBF',
+                lightGray: '#e5e7eb',
+                darkGray: '#4b5563'
+            };
+
+            const wrapLabel = (label) => {
+                if (typeof label === 'string' && label.length > 16) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + ' ' + word).length > 16 && currentLine.length > 0) {
+                            lines.push(currentLine);
+                            currentLine = word;
+                        } else {
+                            currentLine = currentLine ? currentLine + ' ' + word : word;
+                        }
+                    });
+                    lines.push(currentLine);
+                    return lines;
+                }
+                return label;
+            };
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                  return label.join(' ');
+                }
+                return label;
+            };
+
+            Chart.defaults.font.family = 'Inter';
+            Chart.defaults.color = energeticPalette.darkGray;
+
+            const marketBreakdownCtx = document.getElementById('marketBreakdownChart');
+            if(marketBreakdownCtx) {
+                new Chart(marketBreakdownCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Satellite Services & Apps', 'Ground Equipment', 'Government Exploration', 'Launch Services'],
+                        datasets: [{
+                            label: 'Market Share',
+                            data: [55, 25, 12, 8],
+                            backgroundColor: [
+                                energeticPalette.purple,
+                                energeticPalette.pink,
+                                energeticPalette.cyan,
+                                energeticPalette.yellow,
+                            ],
+                            borderColor: '#ffffff',
+                            borderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: tooltipTitleCallback
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const etfRadarCtx = document.getElementById('etfRadarChart');
+            if (etfRadarCtx) {
+                 const originalLabels = ['Launch Services', 'Satellite Technology', 'Aerospace & Defense', 'Enabling Technologies', 'Robotics & AI'];
+                 const processedLabels = originalLabels.map(wrapLabel);
+                new Chart(etfRadarCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: processedLabels,
+                        datasets: [{
+                            label: 'UFO ETF',
+                            data: [6, 9, 7, 5, 4],
+                            fill: true,
+                            backgroundColor: 'rgba(241, 91, 181, 0.2)',
+                            borderColor: energeticPalette.pink,
+                            pointBackgroundColor: energeticPalette.pink,
+                        }, {
+                            label: 'ARKX ETF',
+                            data: [4, 5, 6, 8, 9],
+                            fill: true,
+                            backgroundColor: 'rgba(155, 93, 229, 0.2)',
+                            borderColor: energeticPalette.purple,
+                            pointBackgroundColor: energeticPalette.purple,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                grid: { color: energeticPalette.lightGray },
+                                angleLines: { color: energeticPalette.lightGray },
+                                pointLabels: { font: { size: 10 } }
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    title: tooltipTitleCallback
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const companyComparisonCtx = document.getElementById('companyComparisonChart');
+            if (companyComparisonCtx) {
+                new Chart(companyComparisonCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Lockheed Martin (LMT)', 'Northrop Grumman (NOC)', 'Rocket Lab (RKLB)', 'BWX Technologies (BWXT)'],
+                        datasets: [
+                        {
+                            label: 'Market Cap (USD Billions)',
+                            data: [110, 75, 2.5, 6],
+                            backgroundColor: energeticPalette.purple,
+                            borderColor: energeticPalette.purple,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                             x: {
+                                beginAtZero: true,
+                                grid: {
+                                    display: false
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return '$' + value + 'B';
+                                    }
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    display: true,
+                                    color: energeticPalette.lightGray
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: tooltipTitleCallback,
+                                     label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.x !== null) {
+                                            label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed.x) + 'B';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            const ancillaryBubbleCtx = document.getElementById('ancillaryBubbleChart');
+            if (ancillaryBubbleCtx) {
+                new Chart(ancillaryBubbleCtx, {
+                    type: 'bubble',
+                    data: {
+                        datasets: [{
+                            label: 'Caterpillar (CAT)',
+                            data: [{ x: 7, y: 6, r: 30 }],
+                            backgroundColor: energeticPalette.yellow,
+                        }, {
+                            label: 'BWX Technologies (BWXT)',
+                            data: [{ x: 9, y: 9, r: 12 }],
+                            backgroundColor: energeticPalette.pink,
+                        }, {
+                            label: 'Materion (MTRN)',
+                            data: [{ x: 8, y: 7, r: 8 }],
+                             backgroundColor: energeticPalette.cyan,
+                        }, {
+                           label: 'Rio Tinto (RIO)',
+                           data: [{ x: 5, y: 5, r: 25 }],
+                           backgroundColor: energeticPalette.purple,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 10,
+                                title: { display: true, text: 'Direct Lunar Relevance' }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                max: 10,
+                                title: { display: true, text: 'Growth Potential' }
+                            }
+                        },
+                         plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const label = context.dataset.label || '';
+                                        const data = context.raw;
+                                        return `${label}: (Relevance: ${data.x}, Potential: ${data.y}, Mkt Cap: ${data.r*5}B)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

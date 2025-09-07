@@ -1,0 +1,579 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Conflict & Investment Outlook - Sept 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #003049;
+            color: #EAE2B7;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 450px;
+        }
+        .card {
+            background-color: #1c3d52;
+            border: 1px solid #D62828;
+        }
+        .header-accent {
+            color: #F77F00;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #FCBF49;
+        }
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #EAE2B7;
+        }
+        .flowchart-node {
+            border: 2px solid #F77F00;
+            background-color: #0a2232;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .flowchart-connector {
+            width: 2px;
+            background-color: #F77F00;
+            opacity: 0.6;
+        }
+        .flowchart-connector-horizontal {
+            height: 2px;
+            background-color: #F77F00;
+            opacity: 0.6;
+        }        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Global War Preparedness and Investment Analysis.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black mb-2 text-white">The New Age of Conflict</h1>
+            <p class="text-lg md:text-xl font-light header-accent">A Global Military & Investment Outlook: September 2025</p>
+        </header>
+
+        <section id="alliances" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-white">The Great Fracture: Shifting Global Alliances</h2>
+            <p class="max-w-3xl mx-auto text-center mb-12 text-lg">Recent geopolitical shifts, including a potential US pivot from NATO and the formation of new strategic partnerships in Eurasia, are redrawing the global power map. Two major blocs are consolidating, creating new fault lines and increasing global tensions.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center md:items-stretch gap-8 md:gap-16">
+                <div class="flowchart-node w-full md:w-1/3">
+                    <h3 class="text-xl font-bold mb-2 text-white">Traditional Western Bloc</h3>
+                    <p class="text-sm text-gray-300">Comprised of NATO members, facing internal stress and questions of leadership commitment. Alliance cohesion is under test.</p>
+                    <div class="mt-4 text-2xl space-x-4">
+                        <span>ðŸ‡¬ðŸ‡§</span>
+                        <span>ðŸ‡«ðŸ‡·</span>
+                        <span>ðŸ‡©ðŸ‡ª</span>
+                        <span>ðŸ‡¨ðŸ‡¦</span>
+                        <span class="opacity-50">ðŸ‡ºðŸ‡¸?</span>
+                    </div>
+                </div>
+
+                <div class="flex md:flex-col justify-center items-center gap-4">
+                    <div class="hidden md:block h-16 w-0.5 bg-gray-500"></div>
+                    <div class="text-2xl text-red-500 font-black p-2 rounded-full bg-gray-800">VS</div>
+                    <div class="hidden md:block h-16 w-0.5 bg-gray-500"></div>
+                </div>
+
+                <div class="flowchart-node w-full md:w-1/3">
+                    <h3 class="text-xl font-bold mb-2 text-white">Emerging Eurasian Coalition</h3>
+                    <p class="text-sm text-gray-300">A strategic alignment centered on challenging the US-led order, strengthened by economic ties and joint military demonstrations.</p>
+                    <div class="mt-4 text-2xl space-x-4">
+                        <span>ðŸ‡¨ðŸ‡³</span>
+                        <span>ðŸ‡·ðŸ‡º</span>
+                        <span>ðŸ‡°ðŸ‡µ</span>
+                        <span>ðŸ‡®ðŸ‡³</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="military-ledger" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-white">The Global Military Ledger</h2>
+            <p class="max-w-3xl mx-auto text-center mb-12 text-lg">A comparative analysis of the world's leading military powers reveals a complex balance. While the United States maintains a significant financial advantage, peer competitors are closing the gap in personnel and specific technological domains.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card p-6 rounded-lg shadow-xl">
+                    <h3 class="text-xl font-bold mb-4 text-white">Defense Budgets (Est. 2025, USD)</h3>
+                    <p class="text-sm mb-4 text-gray-300">The US budget dwarfs all others, but the combined spending of strategic competitors presents a formidable challenge to global resource allocation.</p>
+                    <div class="chart-container">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card p-6 rounded-lg shadow-xl">
+                    <h3 class="text-xl font-bold mb-4 text-white">Active Military Personnel (Est. 2025)</h3>
+                    <p class="text-sm mb-4 text-gray-300">Nations like China and India command the largest standing armies, a critical factor in regional conflicts and global power projection.</p>
+                    <div class="chart-container">
+                        <canvas id="personnelChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card p-6 rounded-lg shadow-xl">
+                    <h3 class="text-xl font-bold mb-4 text-white">Estimated Nuclear Warheads (Total)</h3>
+                     <p class="text-sm mb-4 text-gray-300">The nuclear landscape remains dominated by the US and Russia. However, the rapid modernization and expansion of China's arsenal is a primary driver of strategic instability.</p>
+                    <div class="chart-container h-[45vh] max-h-[500px]">
+                        <canvas id="nuclearChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card p-6 rounded-lg shadow-xl">
+                    <h3 class="text-xl font-bold mb-4 text-white">Technological Capability Matrix</h3>
+                    <p class="text-sm mb-4 text-gray-300">This assessment compares key powers across critical modern warfare domains. While the US holds a broad advantage, China shows dominance in specific areas like hypersonics.</p>
+                    <div class="chart-container h-[45vh] max-h-[500px]">
+                        <canvas id="techRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech-race" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-white">The Next Technological Arms Race</h2>
+            <p class="max-w-3xl mx-auto text-center mb-12 text-lg">A potential third World War would be defined by technologies that are emerging today. Dominance in these fields will likely determine the outcome of future conflicts. The question of innovation pipelines, particularly in the US amid funding cuts to research, becomes a national security imperative.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card p-6 rounded-lg shadow-xl text-center">
+                    <div class="text-5xl mb-4">ðŸ¤–</div>
+                    <h3 class="text-xl font-bold mb-2 text-white">AI & Autonomous Warfare</h3>
+                    <p class="text-sm text-gray-300">AI-driven drone swarms, predictive logistics, and automated command systems will accelerate the speed of battle beyond human capacity.</p>
+                </div>
+                <div class="card p-6 rounded-lg shadow-xl text-center">
+                    <div class="text-5xl mb-4">ðŸš€</div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Hypersonic Weapons</h3>
+                    <p class="text-sm text-gray-300">Maneuverable weapons traveling at over Mach 5 render traditional missile defense systems obsolete, creating an era of first-strike anxiety.</p>
+                </div>
+                <div class="card p-6 rounded-lg shadow-xl text-center">
+                     <div class="text-5xl mb-4">ðŸ›°ï¸</div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Space Militarization</h3>
+                    <p class="text-sm text-gray-300">Anti-satellite weapons and space-based surveillance assets make orbital space a critical warfighting domain for communication and intelligence.</p>
+                </div>
+                <div class="card p-6 rounded-lg shadow-xl text-center">
+                     <div class="text-5xl mb-4">ðŸ’»</div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Cyber & Information Warfare</h3>
+                    <p class="text-sm text-gray-300">The ability to cripple an adversary's critical infrastructure, financial systems, and public morale without firing a shot is a key strategic weapon.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="investment" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-white">War Economy: Investment Outlook</h2>
+            <p class="max-w-3xl mx-auto text-center mb-12 text-lg">In a world preparing for conflict, the defense and technology sectors are poised for significant growth. The renaming of the DoD to the "Department of War" signals a clear policy shift towards military industrial expansion. Below are key companies and funds positioned to benefit.</p>
+
+            <div class="card p-6 rounded-lg shadow-xl overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="border-b border-gray-600">
+                            <th class="p-3 text-sm font-bold uppercase header-accent">Company / ETF</th>
+                            <th class="p-3 text-sm font-bold uppercase header-accent">Ticker</th>
+                            <th class="p-3 text-sm font-bold uppercase header-accent hidden md:table-cell">Region</th>
+                            <th class="p-3 text-sm font-bold uppercase header-accent">Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800/20">
+                            <td class="p-3 font-semibold text-white">Lockheed Martin</td>
+                            <td class="p-3 font-mono text-yellow-300">LMT</td>
+                            <td class="p-3 hidden md:table-cell">USA</td>
+                            <td class="p-3 text-sm">Leader in hypersonics, F-35 program, and space systems.</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800/20">
+                            <td class="p-3 font-semibold text-white">RTX Corporation</td>
+                            <td class="p-3 font-mono text-yellow-300">RTX</td>
+                            <td class="p-3 hidden md:table-cell">USA</td>
+                            <td class="p-3 text-sm">Top producer of missile defense systems, sensors, and cyber warfare tech.</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800/20">
+                            <td class="p-3 font-semibold text-white">BAE Systems</td>
+                            <td class="p-3 font-mono text-yellow-300">BA.L</td>
+                            <td class="p-3 hidden md:table-cell">Europe</td>
+                            <td class="p-3 text-sm">Key European defense contractor; critical for any NATO re-armament.</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800/20">
+                            <td class="p-3 font-semibold text-white">Rheinmetall AG</td>
+                            <td class="p-3 font-mono text-yellow-300">RHM.DE</td>
+                            <td class="p-3 hidden md:table-cell">Europe</td>
+                            <td class="p-3 text-sm">Major producer of tanks and munitions, vital for ground warfare scenarios.</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800/20">
+                            <td class="p-3 font-semibold text-white">Hanwha Aerospace</td>
+                            <td class="p-3 font-mono text-yellow-300">012450.KS</td>
+                            <td class="p-3 hidden md:table-cell">Asia</td>
+                            <td class="p-3 text-sm">South Korean giant, rapidly growing exporter of artillery and armored vehicles.</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800/20">
+                            <td class="p-3 font-semibold text-white">iShares U.S. A&D ETF</td>
+                            <td class="p-3 font-mono text-yellow-300">ITA</td>
+                            <td class="p-3 hidden md:table-cell">ETF</td>
+                            <td class="p-3 text-sm">Broad exposure to the entire US aerospace and defense sector.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-800/20">
+                            <td class="p-3 font-semibold text-white">Invesco A&D ETF</td>
+                            <td class="p-3 font-mono text-yellow-300">PPA</td>
+                            <td class="p-3 hidden md:table-cell">ETF</td>
+                            <td class="p-3 text-sm">Another diversified fund tracking major US defense and aerospace companies.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="text-center mt-16 pt-8 border-t border-gray-700">
+            <p class="text-sm text-gray-400">Disclaimer: This infographic is based on a hypothetical scenario for September 2025. Data is estimated based on current trends and publicly available information. Investment information is not financial advice. All analysis is for informational purposes only.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const wrapLabel = (label, maxLength = 16) => {
+            if (typeof label !== 'string' || label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines.filter(line => line.length > 0);
+        };
+
+        const sharedTooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                },
+                 legend: {
+                    labels: {
+                        color: '#EAE2B7'
+                    }
+                }
+            }
+        };
+
+        const sharedAxisStyles = {
+            ticks: { color: '#EAE2B7' },
+            grid: { color: 'rgba(234, 226, 183, 0.2)' },
+            title: { color: '#EAE2B7', display: true }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const budgetCtx = document.getElementById('budgetChart').getContext('2d');
+            new Chart(budgetCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['United States', 'China', 'Russia', 'India', 'United Kingdom', 'France'],
+                    datasets: [{
+                        label: 'Defense Budget in Billions USD',
+                        data: [920, 300, 115, 85, 75, 68],
+                        backgroundColor: '#F77F00',
+                        borderColor: '#FCBF49',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    ...sharedTooltipCallback,
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { ...sharedAxisStyles, title: { ...sharedAxisStyles.title, text: 'Billions USD' } },
+                        y: { ...sharedAxisStyles }
+                    }
+                }
+            });
+
+            const personnelCtx = document.getElementById('personnelChart').getContext('2d');
+            new Chart(personnelCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['China', 'India', 'United States', 'Russia', 'North Korea'],
+                    datasets: [{
+                        label: 'Active Personnel',
+                        data: [2035000, 1450000, 1390000, 1150000, 1280000],
+                        backgroundColor: '#D62828',
+                        borderColor: '#F77F00',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    ...sharedTooltipCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                         x: { ...sharedAxisStyles, title: { ...sharedAxisStyles.title, text: 'Personnel Count' } },
+                         y: { ...sharedAxisStyles }
+                    }
+                }
+            });
+
+            const nuclearCtx = document.getElementById('nuclearChart').getContext('2d');
+            new Chart(nuclearCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Russia', 'United States', 'China', 'France', 'United Kingdom', 'Other'],
+                    datasets: [{
+                        label: 'Estimated Nuclear Warheads',
+                        data: [5889, 5244, 500, 290, 225, 350],
+                        backgroundColor: ['#D62828', '#003049', '#F77F00', '#FCBF49', '#EAE2B7', '#4a5568'],
+                        borderColor: '#1c3d52',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    ...sharedTooltipCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                }
+            });
+            
+            const techRadarCtx = document.getElementById('techRadarChart').getContext('2d');
+            new Chart(techRadarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['AI/Cyber', 'Hypersonics', 'Space Assets', 'Naval Power', 'Air Dominance', 'Ground Forces'],
+                    datasets: [
+                        {
+                            label: 'United States',
+                            data: [9, 8, 10, 10, 10, 8],
+                            fill: true,
+                            backgroundColor: 'rgba(252, 191, 73, 0.2)',
+                            borderColor: '#FCBF49',
+                            pointBackgroundColor: '#FCBF49',
+                        }, {
+                            label: 'China',
+                            data: [8, 9, 7, 8, 7, 10],
+                            fill: true,
+                            backgroundColor: 'rgba(214, 40, 40, 0.2)',
+                            borderColor: '#D62828',
+                            pointBackgroundColor: '#D62828',
+                        },
+                        {
+                            label: 'Russia',
+                            data: [7, 8, 7, 6, 7, 9],
+                            fill: true,
+                            backgroundColor: 'rgba(247, 127, 0, 0.2)',
+                            borderColor: '#F77F00',
+                            pointBackgroundColor: '#F77F00',
+                        }
+                    ]
+                },
+                options: {
+                    ...sharedTooltipCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(234, 226, 183, 0.2)' },
+                            grid: { color: 'rgba(234, 226, 183, 0.2)' },
+                            pointLabels: { color: '#EAE2B7', font: { size: 12 } },
+                            ticks: {
+                                color: '#003049',
+                                backdropColor: 'rgba(234, 226, 183, 0.8)',
+                                stepSize: 2
+                            }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
+

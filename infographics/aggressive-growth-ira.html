@@ -1,0 +1,659 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aggressive Growth IRA Navigator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 90%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 8px rgba(255, 78, 80, 0.7);
+        }
+        .flow-arrow {
+            content: 'â†’';
+            font-size: 2rem;
+            color: #FC913A;
+            margin: 0 1rem;
+            line-height: 1;
+        }        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-gray-200">    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Aggressive IRA Portfolio Growth Strategy.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black uppercase tracking-wider text-glow" style="color: #FF4E50;">The Aggressive Growth IRA</h1>
+            <p class="text-lg md:text-xl text-gray-400 mt-2">A Navigator for the Modern Investor in their 30s</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <section class="md:col-span-2 card rounded-xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: #F9D423;">The Foundation: Core-Satellite Strategy</h2>
+                <p class="text-center max-w-3xl mx-auto mb-6 text-gray-300">
+                    For an aggressive, long-term portfolio, the Core-Satellite approach provides a powerful balance. A stable 'Core' anchors the portfolio, while high-conviction 'Satellites' are engineered to capture exponential growth. This structure allows for disciplined risk-taking without jeopardizing the entire nest egg.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-center">
+                    <div class="md:col-span-2 h-80 md:h-96 flex flex-col justify-center">
+                         <div class="chart-container">
+                            <canvas id="allocationChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="md:col-span-3">
+                        <p class="mb-4 text-gray-300">
+                            This model allocates a significant portion to thematic satellites, reflecting a high-risk tolerance and a long time horizon. The core isn't just about safety; it's a launchpad providing stability and capital for re-investing into satellites during market downturns.
+                        </p>
+                        <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 p-4 rounded-lg bg-black bg-opacity-20">
+                            <div class="text-center p-4 border border-gray-700 rounded-lg">
+                                <h4 class="font-bold text-lg" style="color: #FC913A;">CORE (30%)</h4>
+                                <p class="text-sm">Broad Market ETFs (VOO, VTI), Dividend Growth (SCHD)</p>
+                            </div>
+                            <div class="hidden md:block flow-arrow">â†’</div>
+                             <div class="block md:hidden text-2xl" style="color: #FC913A;">â†“</div>
+                            <div class="text-center p-4 border border-gray-700 rounded-lg">
+                                <h4 class="font-bold text-lg" style="color: #FF4E50;">SATELLITES (70%)</h4>
+                                <p class="text-sm">Concentrated Thematic Bets, High-Income Funds</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="md:col-span-2 card rounded-xl shadow-2xl p-6">
+                 <h2 class="text-2xl font-bold mb-4 text-center" style="color: #F9D423;">Deconstructing the Satellites: Thematic Risk Profiles</h2>
+                <p class="text-center max-w-3xl mx-auto mb-6 text-gray-300">
+                    Not all growth themes are created equal. This radar chart compares key satellite themes across five critical vectors. Understanding these profiles helps in sizing positions appropriately. For example, highly volatile themes like Crypto might warrant a smaller allocation than a more established sector like Space & Defense.
+                </p>
+                 <div class="h-96 md:h-[450px] flex items-center justify-center">
+                     <div class="chart-container">
+                        <canvas id="themesRadarChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card rounded-xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: #F9D423;">The Income Engine: High-Yield ETFs</h2>
+                <p class="mb-6 text-gray-300">
+                    High-dividend call option ETFs, like those from YieldMax, serve a unique role. They generate substantial monthly income by selling call options on volatile underlying assets. This income is not for spending; it's a strategic tool to systematically reinvest and dollar-cost average into your core and satellite positions, accelerating compounding.
+                </p>
+                <div class="h-80 md:h-96 flex flex-col justify-center">
+                    <div class="chart-container">
+                        <canvas id="yieldComparisonChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card rounded-xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: #F9D423;">Smart Risk Management</h2>
+                 <p class="mb-6 text-gray-300">
+                    Aggressive growth requires disciplined risk management, not reckless gambling. With no margin or complex options, your primary tools are strategic allocation, periodic rebalancing, and a steadfast long-term perspective. These techniques mitigate volatility without sacrificing upside potential.
+                </p>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2" style="color: #FC913A;">1. Strategic Rebalancing</h3>
+                        <p class="text-sm mb-4 text-gray-400">Rebalancing is the process of realigning the weightings of your portfolio. When one theme vastly outperforms, you trim profits and reallocate to underperforming areas, enforcing a "buy low, sell high" discipline.</p>
+                        <div class="h-64 flex flex-col justify-center">
+                             <div class="chart-container" style="height:100%">
+                                <canvas id="rebalancingChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2" style="color: #FC913A;">2. Key Principles</h3>
+                         <ul class="space-y-3">
+                            <li class="flex items-start"><span class="text-xl mr-3" style="color: #FF4E50;">âœ“</span><div><strong class="font-semibold">Position Sizing:</strong> Cap any single high-risk theme (e.g., Crypto, China Tech) to 5-10% of the total portfolio to limit single-asset risk.</div></li>
+                            <li class="flex items-start"><span class="text-xl mr-3" style="color: #FF4E50;">âœ“</span><div><strong class="font-semibold">Dollar-Cost Averaging:</strong> Use income and new contributions to invest consistently, regardless of market highs or lows. This lowers your average cost over time.</div></li>
+                            <li class="flex items-start"><span class="text-xl mr-3" style="color: #FF4E50;">âœ“</span><div><strong class="font-semibold">Time Horizon:</strong> With a 30+ year horizon until retirement, short-term volatility is noise. Do not panic sell. Focus on the long-term thematic theses.</div></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="md:col-span-2 card rounded-xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: #F9D423;">The Power of Compounding: A 30-Year Horizon</h2>
+                <p class="text-center max-w-3xl mx-auto mb-6 text-gray-300">
+                    The chart below illustrates the potential long-term impact of an aggressive growth strategy. While past performance is no guarantee of future results, this hypothetical projection shows how a higher average annual return, driven by calculated risks in emerging themes, can dramatically outperform standard investment approaches over three decades.
+                </p>
+                 <div class="h-96 md:h-[450px] flex items-center justify-center">
+                     <div class="chart-container">
+                        <canvas id="growthProjectionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>This infographic is for informational purposes only and does not constitute financial advice. All investments involve risk. Consult with a qualified professional before making investment decisions.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const palette = {
+                red: '#FF4E50',
+                orange: '#FC913A',
+                yellow: '#F9D423',
+                lightGreen: '#EDE574',
+                blue: '#45B8AC',
+                purple: '#9D69A3'
+            };
+
+            const textColor = 'rgba(237, 242, 247, 0.8)';
+            const gridColor = 'rgba(255, 255, 255, 0.2)';
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            const commonPlugins = {
+                legend: {
+                    labels: {
+                        color: textColor,
+                        font: {
+                            family: "'Inter', sans-serif"
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                     titleFont: {
+                        family: "'Inter', sans-serif",
+                        weight: 'bold'
+                    },
+                    bodyFont: {
+                        family: "'Inter', sans-serif"
+                    }
+                }
+            };
+            
+            function wrapLabels(label, maxLength = 16) {
+                if (typeof label !== 'string' || label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength && currentLine.length > 0) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+
+            function createAllocationChart() {
+                const ctx = document.getElementById('allocationChart')?.getContext('2d');
+                if (!ctx) return;
+
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Core: Broad Market', 'Satellite: Thematic Growth', 'Satellite: High-Income'],
+                        datasets: [{
+                            label: 'Portfolio Allocation',
+                            data: [30, 60, 10],
+                            backgroundColor: [palette.blue, palette.red, palette.orange],
+                            borderColor: '#1a202c',
+                            borderWidth: 4,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '60%',
+                        plugins: {
+                            ...commonPlugins,
+                            title: {
+                                display: true,
+                                text: 'Core-Satellite Allocation Model',
+                                color: textColor,
+                                font: { size: 16, family: "'Inter', sans-serif" }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function createThemesRadarChart() {
+                const ctx = document.getElementById('themesRadarChart')?.getContext('2d');
+                if (!ctx) return;
+                
+                const labels = [
+                    'Long-Term Potential', 
+                    'Volatility', 
+                    'Regulatory Risk', 
+                    'Capital Intensity',
+                    'Current Hype'
+                ].map(l => wrapLabels(l));
+
+                new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'AI & Quantum',
+                                data: [9, 8, 7, 6, 9],
+                                backgroundColor: 'rgba(255, 78, 80, 0.2)',
+                                borderColor: palette.red,
+                                borderWidth: 2,
+                                pointBackgroundColor: palette.red
+                            },
+                            {
+                                label: 'Crypto & FinTech',
+                                data: [8, 10, 9, 3, 8],
+                                backgroundColor: 'rgba(252, 145, 58, 0.2)',
+                                borderColor: palette.orange,
+                                borderWidth: 2,
+                                pointBackgroundColor: palette.orange
+                            },
+                            {
+                                label: 'Space & Defense',
+                                data: [8, 6, 5, 9, 6],
+                                backgroundColor: 'rgba(69, 184, 172, 0.2)',
+                                borderColor: palette.blue,
+                                borderWidth: 2,
+                                pointBackgroundColor: palette.blue
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: commonPlugins,
+                        scales: {
+                            r: {
+                                angleLines: { color: gridColor },
+                                grid: { color: gridColor },
+                                pointLabels: { 
+                                    color: textColor,
+                                    font: { size: 12, family: "'Inter', sans-serif" }
+                                },
+                                ticks: {
+                                    color: textColor,
+                                    backdropColor: 'transparent',
+                                    stepSize: 2
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function createYieldComparisonChart() {
+                const ctx = document.getElementById('yieldComparisonChart')?.getContext('2d');
+                if (!ctx) return;
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['S&P 500 (VOO)', 'Dividend Growth (SCHD)', 'YieldMax ETF (TSLY)'],
+                        datasets: [{
+                            label: 'Approximate Annual Yield %',
+                            data: [1.5, 3.5, 50],
+                            backgroundColor: [palette.blue, palette.purple, palette.red],
+                            borderColor: [palette.blue, palette.purple, palette.red],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            ...commonPlugins,
+                            legend: { display: false },
+                            title: {
+                                display: true,
+                                text: 'Income Potential Comparison',
+                                color: textColor,
+                                font: { size: 16, family: "'Inter', sans-serif" }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { color: gridColor },
+                                ticks: { 
+                                    color: textColor,
+                                    callback: function(value) { return value + '%'; }
+                                }
+                            },
+                            y: {
+                                grid: { display: false },
+                                ticks: { color: textColor, font: { size: 12, family: "'Inter', sans-serif" } }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            function createRebalancingChart() {
+                const ctx = document.getElementById('rebalancingChart')?.getContext('2d');
+                if (!ctx) return;
+                
+                const labels = ['AI', 'Crypto', 'Space', 'Core', 'Income'];
+                
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Before Rebalance',
+                                data: [35, 5, 20, 30, 10],
+                                backgroundColor: palette.orange,
+                            },
+                            {
+                                label: 'Target Allocation',
+                                data: [25, 10, 25, 30, 10],
+                                backgroundColor: palette.blue,
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            ...commonPlugins,
+                            title: {
+                                display: true,
+                                text: 'Example Rebalance: AI Outperforms',
+                                color: textColor,
+                                font: { size: 14, family: "'Inter', sans-serif" }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                stacked: false,
+                                grid: { display: false },
+                                ticks: { color: textColor }
+                            },
+                            y: {
+                                stacked: false,
+                                grid: { color: gridColor },
+                                ticks: { color: textColor, callback: (v) => v + '%' },
+                                title: { display: true, text: '% of Portfolio', color: textColor }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function createGrowthProjectionChart() {
+                const ctx = document.getElementById('growthProjectionChart')?.getContext('2d');
+                if (!ctx) return;
+                
+                const years = Array.from({length: 31}, (_, i) => 2025 + i);
+                const initial = 10000;
+                
+                const createProjection = (rate) => {
+                    let data = [initial];
+                    for (let i = 1; i < years.length; i++) {
+                        data.push(data[i-1] * (1 + rate));
+                    }
+                    return data;
+                };
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: years,
+                        datasets: [
+                             {
+                                label: 'Aggressive Growth (13% APR)',
+                                data: createProjection(0.13),
+                                borderColor: palette.red,
+                                backgroundColor: 'rgba(255, 78, 80, 0.2)',
+                                fill: true,
+                                tension: 0.1
+                            },
+                            {
+                                label: 'S&P 500 Index (10% APR)',
+                                data: createProjection(0.10),
+                                borderColor: palette.orange,
+                                backgroundColor: 'rgba(252, 145, 58, 0.2)',
+                                fill: true,
+                                tension: 0.1
+                            },
+                            {
+                                label: 'Conservative (6% APR)',
+                                data: createProjection(0.06),
+                                borderColor: palette.blue,
+                                backgroundColor: 'rgba(69, 184, 172, 0.2)',
+                                fill: true,
+                                tension: 0.1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: commonPlugins,
+                        scales: {
+                            x: {
+                                grid: { color: gridColor },
+                                ticks: { color: textColor, maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }
+                            },
+                            y: {
+                                grid: { color: gridColor },
+                                ticks: {
+                                    color: textColor,
+                                    callback: function(value) {
+                                        return '$' + (value / 1000) + 'k';
+                                    }
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Portfolio Value',
+                                    color: textColor
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            createAllocationChart();
+            createThemesRadarChart();
+            createYieldComparisonChart();
+            createRebalancingChart();
+            createGrowthProjectionChart();
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Quantum Horizon: An Investor's & Researcher's Guide - Q3 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: #0092FC;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1;
+        }
+        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Quantum Computing Investment Research.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <header class="bg-gradient-to-r from-[#0052E2] to-[#00C2F2] text-white p-8 md:p-12 text-center">
+        <div class="container mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-2">The Quantum Horizon</h1>
+            <p class="text-lg md:text-xl font-light">An Investor's & Researcher's Guide to the QC Ecosystem - Q3 2025</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="intro" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#0052E2] mb-4">Quantum Computing Demystified</h2>
+                <p class="text-lg mb-6">While classical computers use bits representing 0 or 1, quantum computers use 'qubits'. Thanks to quantum mechanics, a qubit can exist in a 'superposition'—a combination of both 0 and 1 simultaneously. Furthermore, qubits can be 'entangled', meaning their fates are linked, no matter the distance. This allows quantum computers to explore a vast number of possibilities at once, promising to solve complex problems in drug discovery, materials science, and financial modeling that are currently impossible for even the most powerful supercomputers.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
+                    <div class="border-2 border-gray-200 rounded-lg p-4">
+                        <h3 class="text-xl font-semibold mb-3">Classical Bit</h3>
+                        <div class="flex justify-center items-center space-x-8 h-24">
+                            <div class="w-16 h-16 rounded-full bg-gray-300 flex items-center justify-center text-2xl font-bold">0</div>
+                            <span class="text-2xl font-bold">OR</span>
+                            <div class="w-16 h-16 rounded-full bg-[#00C2F2] flex items-center justify-center text-white text-2xl font-bold">1</div>
+                        </div>
+                        <p class="mt-2 text-gray-600">A simple switch, either On or Off.</p>
+                    </div>
+                    <div class="border-2 border-[#0092FC] rounded-lg p-4">
+                        <h3 class="text-xl font-semibold mb-3">Quantum Bit (Qubit)</h3>
+                        <div class="flex justify-center items-center h-24">
+                            <div class="w-24 h-24 border-2 border-dashed border-[#0052E2] rounded-full flex items-center justify-center relative">
+                                <span class="absolute top-0 text-lg font-bold">0</span>
+                                <span class="absolute bottom-0 text-lg font-bold">1</span>
+                                <div class="w-2 h-16 bg-[#00E0D2] rounded-full transform rotate-45"></div>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-gray-600">Exists in a spectrum of states simultaneously.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ieee-takeaways" class="mb-12">
+            <h2 class="text-3xl font-bold text-[#0052E2] mb-6 text-center">Key Takeaways: IEEE Quantum Week 2025</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-[#0092FC] mb-2">The "Utility" Era</h3>
+                    <p>The focus has shifted from demonstrating "supremacy" to achieving "quantum utility"—where even noisy, intermediate-scale quantum (NISQ) devices begin solving niche, commercially relevant problems faster or more efficiently than classical methods.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-[#0092FC] mb-2">Error Correction Advances</h3>
+                    <p>Major progress was unveiled in Quantum Error Correction (QEC). Research from leading labs demonstrated the ability to detect and correct errors in real-time on small logical qubits, a foundational step toward building fault-tolerant machines.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-[#0092FC] mb-2">Software Abstraction is Key</h3>
+                    <p>A strong emphasis was placed on high-level software that hides hardware complexity. The goal is to empower domain experts (chemists, financiers) to use quantum computers without needing a Ph.D. in quantum physics.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-[#0092FC] mb-2">Hybrid Algorithms Dominate</h3>
+                    <p>Nearly all practical applications showcased were hybrid quantum-classical algorithms. This approach, using quantum processors for specific hard tasks and classical CPUs/GPUs for the rest, is the primary bridge to near-term commercial value.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="hardware" class="mb-12">
+             <h2 class="text-3xl font-bold text-[#0052E2] mb-6 text-center">The Hardware Landscape</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Primary Qubit Modalities</h3>
+                    <p class="text-center mb-4">The race to build a quantum computer involves several competing physical approaches, each with unique strengths and challenges. Superconducting circuits and trapped ions are the most mature, but photonics and neutral atoms are rapidly advancing.</p>
+                    <div class="chart-container mx-auto">
+                        <canvas id="modalityChart"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Key Hardware Players & Status</h3>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 border rounded-lg">
+                            <h4 class="font-bold text-lg text-[#0052E2]">Quantinuum</h4>
+                            <p><span class="font-semibold">Approach:</span> Trapped Ion</p>
+                            <p><span class="font-semibold">Status:</span> Achieved record Quantum Volume with their H2 processor. Known for high-fidelity qubits and system-level integration.</p>
+                        </div>
+                        <div class="p-4 border rounded-lg">
+                            <h4 class="font-bold text-lg text-[#0052E2]">IBM</h4>
+                            <p><span class="font-semibold">Approach:</span> Superconducting</p>
+                            <p><span class="font-semibold">Status:</span> Progressing on their ambitious roadmap toward 4,000+ qubits. Their cloud platform is a critical academic and research tool.</p>
+                        </div>
+                        <div class="p-4 border rounded-lg">
+                            <h4 class="font-bold text-lg text-[#0052E2]">PsiQuantum</h4>
+                            <p><span class="font-semibold">Approach:</span> Photonics</p>
+                            <p><span class="font-semibold">Status:</span> Highly funded and focused on a fault-tolerant, million-qubit architecture using existing silicon fabrication techniques.</p>
+                        </div>
+                        <div class="p-4 border rounded-lg">
+                            <h4 class="font-bold text-lg text-[#0052E2]">Pasqal</h4>
+                            <p><span class="font-semibold">Approach:</span> Neutral Atom</p>
+                            <p><span class="font-semibold">Status:</span> Gaining traction in Europe with processors over 300 qubits, targeting optimization and simulation problems.</p>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="software" class="mb-12">
+            <h2 class="text-3xl font-bold text-[#0052E2] mb-6 text-center">The Software & Services Stack</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                 <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">From Problem to Qubit</h3>
+                    <p class="text-center mb-6">Unlocking a quantum computer's power requires a sophisticated software stack to translate high-level problems into precise physical operations on qubits. This layered approach is critical for abstracting complexity and enabling broader adoption.</p>
+                    <div class="flex flex-col items-center space-y-2">
+                        <div class="bg-[#00E0D2] text-white p-3 rounded-lg w-full md:w-3/4 text-center shadow">High-Level Application (e.g., Drug Simulation)</div>
+                        <div class="flow-arrow">&#11107;</div>
+                        <div class="bg-[#00C2F2] text-white p-3 rounded-lg w-full md:w-3/4 text-center shadow">Quantum Algorithm/Compiler (e.g., Classiq, Qiskit)</div>
+                        <div class="flow-arrow">&#11107;</div>
+                        <div class="bg-[#0092FC] text-white p-3 rounded-lg w-full md:w-3/4 text-center shadow">Hardware Control System (e.g., Quantum Machines)</div>
+                        <div class="flow-arrow">&#11107;</div>
+                        <div class="bg-[#0052E2] text-white p-3 rounded-lg w-full md:w-3/4 text-center shadow">Physical Quantum Processor</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Leading Software & Platform Companies</h3>
+                    <p class="text-center mb-4">While hardware builders get headlines, a vibrant ecosystem of software companies is emerging. These players are crucial for making quantum computers usable and accessible, providing tools that span the entire stack from algorithm design to cloud access.</p>
+                    <div class="chart-container mx-auto">
+                        <canvas id="softwareFocusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="global-ecosystem" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#0052E2] mb-6 text-center">Global Ecosystem: Hubs of Innovation</h2>
+                <p class="text-lg mb-6 text-center max-w-3xl mx-auto">The pursuit of quantum computing is a global endeavor, with significant government, academic, and private consortia forming to accelerate research and development. These hubs are critical for fostering talent, sharing resources, and driving foundational breakthroughs.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-4 border-l-4 border-[#00F0B5]">
+                        <h3 class="text-xl font-bold mb-2">North America</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li>Chicago Quantum Exchange (USA)</li>
+                            <li>National Institute of Standards and Technology (NIST) (USA)</li>
+                            <li>Creative Destruction Lab (Canada)</li>
+                            <li>Institut Quantique (Canada)</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 border-l-4 border-[#00C2F2]">
+                        <h3 class="text-xl font-bold mb-2">Europe</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li>Quantum Flagship (EU-wide)</li>
+                            <li>QuTech (Netherlands)</li>
+                            <li>IQM Quantum Computers (Finland)</li>
+                            <li>Fraunhofer Society (Germany)</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 border-l-4 border-[#0092FC]">
+                        <h3 class="text-xl font-bold mb-2">Asia-Pacific</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li>Hefei National Laboratory (China)</li>
+                            <li>RIKEN Center for Quantum Computing (Japan)</li>
+                            <li>Centre for Quantum Computation & Communication Technology (Australia)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="outlook">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#0052E2] mb-6 text-center">Investment Outlook & Future Milestones</h2>
+                <p class="text-lg mb-6 text-center max-w-3xl mx-auto">Investing in quantum computing remains a long-term, high-risk, high-reward proposition. The path to a fault-tolerant quantum computer is a marathon, not a sprint, with key milestones expected to unlock value incrementally along the way.</p>
+                <div class="relative w-full">
+                    <div class="border-l-4 border-[#0092FC] absolute h-full top-0 left-1/2 -ml-0.5"></div>
+                    <div class="space-y-12">
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2 flex justify-end">
+                                <div class="w-10/12 bg-gray-100 p-4 rounded-lg shadow text-right">
+                                    <h4 class="font-bold text-lg">First Practical Quantum Advantage</h4>
+                                    <p class="text-gray-600">Solving a real-world, commercially valuable problem more effectively than any classical computer.</p>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-[#00C2F2] border-4 border-white absolute left-1/2 -ml-6 flex items-center justify-center text-white font-bold">2026</div>
+                        </div>
+
+                         <div class="flex items-center w-full">
+                            <div class="w-1/2"></div>
+                            <div class="w-1/2 flex justify-start">
+                                 <div class="w-10/12 bg-gray-100 p-4 rounded-lg shadow">
+                                    <h4 class="font-bold text-lg">Small-Scale Fault Tolerance</h4>
+                                    <p class="text-gray-600">Demonstration of a logical qubit with significantly lower error rates than its physical constituents.</p>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-[#0092FC] border-4 border-white absolute left-1/2 -ml-6 flex items-center justify-center text-white font-bold">2028</div>
+                        </div>
+
+                         <div class="flex items-center w-full">
+                            <div class="w-1/2 flex justify-end">
+                                <div class="w-10/12 bg-gray-100 p-4 rounded-lg shadow text-right">
+                                    <h4 class="font-bold text-lg">Broad Commercialization</h4>
+                                    <p class="text-gray-600">Quantum computers begin to impact multiple industries as hardware scales and software matures.</p>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-[#0052E2] border-4 border-white absolute left-1/2 -ml-6 flex items-center justify-center text-white font-bold">2030+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 bg-gray-800 text-gray-300 mt-8">
+        <p>Data synthesized from public company statements, academic publications, and proceedings from IEEE Quantum Week 2025.</p>
+        <p class="text-sm mt-2 text-gray-500">This infographic is for informational purposes only and does not constitute financial advice.</p>
+    </footer>
+    
+    <script>
+        const vibrantPalette = ['#00F0B5', '#00E0D2', '#00C2F2', '#0092FC', '#0052E2'];
+
+        function wrapLabel(str, maxWidth) {
+            if (str.length <= maxWidth) {
+                return str;
+            }
+            const words = str.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines.filter(line => line.length > 0);
+        }
+
+        const tooltipTitleCallback = function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(' ');
+            } else {
+              return label;
+            }
+        };
+        
+        const modalityData = {
+            labels: ['Superconducting', 'Trapped Ion', 'Photonics', 'Neutral Atom', 'Other'],
+            datasets: [{
+                label: 'Qubit Modality Focus',
+                data: [40, 25, 20, 10, 5],
+                backgroundColor: vibrantPalette,
+                borderColor: '#ffffff',
+                borderWidth: 2,
+            }]
+        };
+
+        const modalityConfig = {
+            type: 'doughnut',
+            data: modalityData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        };
+
+        new Chart(
+            document.getElementById('modalityChart'),
+            modalityConfig
+        );
+        
+        const rawSoftwareLabels = [
+            'Classiq - Quantum Algorithm Design',
+            'Zapata Computing - Enterprise Software',
+            'Quantum Machines - Control Systems',
+            'Strangeworks - Platform Aggregation',
+            'SandboxAQ - AI & Quantum Software'
+        ];
+        
+        const softwareData = {
+            labels: rawSoftwareLabels.map(label => wrapLabel(label, 18)),
+            datasets: [{
+                label: 'Primary Market Focus Area',
+                data: [90, 85, 95, 75, 80],
+                backgroundColor: vibrantPalette[3],
+                borderColor: vibrantPalette[4],
+                borderWidth: 1
+            }]
+        };
+
+        const softwareConfig = {
+            type: 'bar',
+            data: softwareData,
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false,
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        };
+        
+        new Chart(
+            document.getElementById('softwareFocusChart'),
+            softwareConfig
+        );
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Industry: Investment Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1200x800/1e293b/ffffff?text=Drone+Technology');
+            background-size: cover;
+            background-position: center;
+        }
+        .card {
+            background-color: #1e293b; /* slate-800 */
+            border: 1px solid #334155; /* slate-700 */
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+
+    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Drone & AV Enabling Tech Investment Analysis.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Shared Navigation -->
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-cyan-300">The Drone Economy</h1>
+            <p class="text-lg text-slate-400">Investment Opportunities in a Sky-High Growth Industry</p>
+        </header>
+
+        <!-- Market Growth Section -->
+        <section class="mb-16">
+            <div class="text-center p-8 bg-slate-800 rounded-xl border border-slate-700">
+                <h2 class="text-3xl font-bold text-sky-400 mb-4">A Market Taking Flight</h2>
+                <p class="text-slate-300 max-w-3xl mx-auto mb-6">The global commercial drone market is projected to experience explosive growth, driven by advancements in automation, AI, and increasing adoption across various sectors.</p>
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+                    <div class="text-center">
+                        <p class="text-5xl font-bold text-cyan-300">$17.3B</p>
+                        <p class="text-slate-400">in 2025</p>
+                    </div>
+                    <div class="text-5xl font-extrabold text-slate-500 animate-pulse">&rarr;</div>
+                    <div class="text-center">
+                        <p class="text-5xl font-bold text-cyan-300">$65.2B</p>
+                        <p class="text-slate-400">by 2032</p>
+                    </div>
+                </div>
+                 <p class="text-sm text-slate-500 mt-4">Source: Fortune Business Insights (CAGR of 20.8%)</p>
+            </div>
+        </section>
+
+        <!-- ETF Dilemma -->
+        <section class="mb-16">
+             <div class="card text-center">
+                <h2 class="text-2xl font-bold text-sky-400 mb-3">The ETF Dilemma: No Pure-Play Option</h2>
+                <p class="text-slate-300">As you noted, the pure-play drone ETF (UAV) is gone. Current options like <span class="font-semibold text-cyan-400">ARKQ</span> or defense ETFs (<span class="font-semibold text-cyan-400">XAR</span>, <span class="font-semibold text-cyan-400">SHLD</span>) offer some exposure but are heavily diluted with robotics, AI, or large aerospace companies, not the core drone manufacturers you're seeking. This makes direct stock picking a more targeted strategy.</p>
+            </div>
+        </section>
+
+
+        <!-- Tariff Uncertainty Section -->
+        <section class="mb-16">
+            <div class="card bg-hero text-white">
+                <h2 class="text-3xl font-bold text-center mb-4 text-amber-400">The Tariff Tailwind</h2>
+                <div class="text-center max-w-2xl mx-auto">
+                    <p class="text-lg mb-4">A major market shift is underway due to a <span class="font-bold text-white">170% cumulative tariff</span> on Chinese-made drones (as of April 2025). This creates a significant competitive advantage for US and European drone manufacturers.</p>
+                    <div class="bg-slate-900 bg-opacity-70 p-4 rounded-lg">
+                        <p class="text-xl font-semibold">This policy is designed to bolster domestic production and address security concerns, potentially redirecting market share to non-Chinese companies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Top Stock Picks -->
+        <section>
+            <h2 class="text-3xl font-bold text-center mb-8 text-sky-400">Pure-Play Drone Stocks to Watch</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+
+                <!-- AeroVironment Card -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-2xl font-bold text-white">AeroVironment, Inc.</h3>
+                        <span class="tag bg-red-500 text-white">Military</span>
+                    </div>
+                    <p class="text-lg font-semibold text-cyan-400 mb-3">Ticker: AVAV</p>
+                    <p class="text-slate-300 mb-4">A leader in tactical unmanned aircraft systems. Famous for its "kamikaze" Switchblade drones used extensively by the U.S. military and allies. A key player in the Pentagon's "Replicator" initiative.</p>
+                    <div>
+                        <h4 class="font-semibold text-sky-400 mb-2">Why it could fly:</h4>
+                        <ul class="list-disc list-inside text-slate-300 space-y-1">
+                            <li>Strong, long-term government and military contracts.</li>
+                            <li>Proven technology with high-profile battlefield success.</li>
+                            <li>Positioned to benefit from increased defense spending on unmanned systems.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4">
+                        <h4 class="font-semibold text-amber-400 mb-2">Potential turbulence:</h4>
+                        <p class="text-slate-400">Reliance on government contracts can lead to lumpy revenue. Competition from larger defense contractors is always a risk.</p>
+                    </div>
+                </div>
+
+                <!-- Kratos Defense Card -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-2xl font-bold text-white">Kratos Defense & Security</h3>
+                         <span class="tag bg-red-500 text-white">Military</span>
+                    </div>
+                    <p class="text-lg font-semibold text-cyan-400 mb-3">Ticker: KTOS</p>
+                    <p class="text-slate-300 mb-4">Focuses on high-performance, jet-powered unmanned aerial combat vehicles like the XQ-58A Valkyrie. Aims to create "loyal wingman" drones that fly alongside traditional fighter jets.</p>
+                     <div>
+                        <h4 class="font-semibold text-sky-400 mb-2">Why it could fly:</h4>
+                        <ul class="list-disc list-inside text-slate-300 space-y-1">
+                            <li>Innovative, next-generation drone technology for modern warfare.</li>
+                             <li>Focus on low-cost, "attritable" aircraft aligns with new military strategy.</li>
+                             <li>Potential for large-scale production contracts if programs are adopted.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4">
+                        <h4 class="font-semibold text-amber-400 mb-2">Potential turbulence:</h4>
+                        <p class="text-slate-400">Many of its key projects are still in experimental phases. Full-rate production and widespread adoption are not yet guaranteed.</p>
+                    </div>
+                </div>
+
+                <!-- Red Cat Holdings Card -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-2xl font-bold text-white">Red Cat Holdings, Inc.</h3>
+                         <span class="tag bg-blue-500 text-white">Commercial & Military</span>
+                    </div>
+                    <p class="text-lg font-semibold text-cyan-400 mb-3">Ticker: RCAT</p>
+                    <p class="text-slate-300 mb-4">A small-cap pure-play focused on tactical, small unmanned aircraft. Its Teal Drones subsidiary produces the Black Widow drone for the U.S. Army's Short Range Reconnaissance program.</p>
+                     <div>
+                        <h4 class="font-semibold text-sky-400 mb-2">Why it could fly:</h4>
+                        <ul class="list-disc list-inside text-slate-300 space-y-1">
+                            <li>Directly supplies the U.S. Army, providing a strong validation of its tech.</li>
+                            <li>On the Pentagon's "Blue UAS" list, meaning it's approved for government use.</li>
+                            <li>Tariffs on Chinese drones create a clear opening for its domestic products.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4">
+                        <h4 class="font-semibold text-amber-400 mb-2">Potential turbulence:</h4>
+                        <p class="text-slate-400">As a smaller company, it faces higher volatility and risk. Dependent on scaling manufacturing and securing larger, recurring orders.</p>
+                    </div>
+                </div>
+                
+                <!-- Ondas Holdings Card -->
+                <div class="card">
+                     <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-2xl font-bold text-white">Ondas Holdings Inc.</h3>
+                         <span class="tag bg-green-500 text-white">Commercial</span>
+                    </div>
+                    <p class="text-lg font-semibold text-cyan-400 mb-3">Ticker: ONDS</p>
+                    <p class="text-slate-300 mb-4">Develops autonomous "drone-in-a-box" systems for industrial and government applications. Their American Robotics subsidiary was the first to receive FAA approval for automated BVLOS (Beyond Visual Line of Sight) flights.</p>
+                    <div>
+                        <h4 class="font-semibold text-sky-400 mb-2">Why it could fly:</h4>
+                        <ul class="list-disc list-inside text-slate-300 space-y-1">
+                            <li>Pioneering regulatory approvals give it a first-mover advantage.</li>
+                            <li>"Drone-in-a-box" model is scalable for industrial clients (e.g., railways, oil & gas).</li>
+                            <li>Focus on data collection and software creates recurring revenue potential.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4">
+                        <h4 class="font-semibold text-amber-400 mb-2">Potential turbulence:</h4>
+                        <p class="text-slate-400">Commercial drone adoption is still in early stages. Faces a long sales cycle for large industrial clients and must navigate complex regulations.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Disclaimer -->
+        <footer class="text-center mt-16">
+            <p class="text-xs text-slate-500">Disclaimer: This information is for informational purposes only and does not constitute financial advice. All investments involve risk. Please conduct your own research before making any investment decisions.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

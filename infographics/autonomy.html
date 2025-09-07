@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Autonomy Revolution: An Investment Analysis of Enabling Technologies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .kpi-card {
+            background-color: #0d2a4c;
+            border-left: 5px solid #00aaff;
+        }
+        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-[#021024] text-gray-200">
+
+    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Drone Stock Investment Analysis.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-2">The Autonomy Revolution</h1>
+            <p class="text-lg md:text-xl text-[#00aaff] font-semibold">Investing in the "Picks and Shovels" of Drones & Autonomous Vehicles</p>
+            <p class="max-w-3xl mx-auto mt-4 text-gray-400">
+                Expanding on our initial analysis of pure-play drone manufacturers, this report dives into the foundational technologies that enable the entire autonomous ecosystem. We identify the critical component and software suppliers—the "picks and shovels"—powering the next wave of innovation in transportation and logistics.
+            </p>
+        </header>
+
+        <main>
+            <section id="sensors" class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-2 text-center"><span class="text-5xl">①</span> The Eyes: Sensors and Perception</h2>
+                <p class="text-center text-gray-400 max-w-2xl mx-auto mb-8">Autonomous systems perceive the world through a sophisticated suite of sensors. LiDAR, thermal imaging, and computer vision are the essential technologies that create a detailed, real-time 3D map of the environment, enabling safe and reliable navigation.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-[#0d2a4c] rounded-lg shadow-2xl p-6 transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold text-[#00aaff] mb-2">Luminar (LAZR)</h3>
+                        <p class="font-semibold text-white">Core Tech: High-Performance LiDAR</p>
+                        <p class="text-sm text-gray-400 mb-4">Specializes in 1550nm wavelength LiDAR, offering superior range and resolution for high-speed autonomy.</p>
+                        <div class="text-sm space-y-2">
+                            <p><span class="font-bold text-gray-300">Key Partners:</span> Volvo, Mercedes-Benz, Nissan</p>
+                             <p><span class="font-bold text-gray-300">Q2 2025 Revenue:</span> $15.6 Million</p>
+                            <p><span class="font-bold text-gray-300">Advantage:</span> Automotive-grade production at scale and strong OEM integration.</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#0d2a4c] rounded-lg shadow-2xl p-6 transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold text-[#00aaff] mb-2">Ouster (OUST)</h3>
+                        <p class="font-semibold text-white">Core Tech: Digital LiDAR</p>
+                        <p class="text-sm text-gray-400 mb-4">Develops high-resolution digital LiDAR sensors for industrial, robotics, and automotive applications.</p>
+                        <div class="text-sm space-y-2">
+                            <p><span class="font-bold text-gray-300">Key Verticals:</span> Industrial Automation, Smart Infrastructure</p>
+                            <p><span class="font-bold text-gray-300">Q1 2025 Revenue:</span> $33 Million</p>
+                            <p><span class="font-bold text-gray-300">Advantage:</span> Broad product portfolio and a flexible, software-defined architecture.</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#0d2a4c] rounded-lg shadow-2xl p-6 transform hover:scale-105 transition-transform duration-300 md:col-span-2 lg:col-span-1">
+                        <h3 class="text-2xl font-bold text-[#00aaff] mb-2">Teledyne FLIR (TDY)</h3>
+                        <p class="font-semibold text-white">Core Tech: Thermal Imaging</p>
+                        <p class="text-sm text-gray-400 mb-4">Leader in thermal cameras and sensors, crucial for operation in adverse weather, low-light, and cluttered environments.</p>
+                        <div class="text-sm space-y-2">
+                           <p><span class="font-bold text-gray-300">Key Sectors:</span> Defense, Industrial, Automotive</p>
+                           <p><span class="font-bold text-gray-300">Q2 2025 Sales Growth (Digital Imaging):</span> 4.3% YoY</p>
+                           <p><span class="font-bold text-gray-300">Advantage:</span> Entrenched defense relationships and unmatched brand recognition in thermal tech.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-8 bg-[#0a223f] rounded-lg shadow-xl p-6">
+                    <h4 class="text-xl font-bold text-center text-white mb-4">Quarterly Revenue Snapshot (Recent Filing)</h4>
+                    <div class="chart-container">
+                        <canvas id="sensorsRevenueChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="compute" class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-2 text-center"><span class="text-5xl">②</span> The Brains: AI, Chips & Edge Computing</h2>
+                <p class="text-center text-gray-400 max-w-2xl mx-auto mb-8">The massive amount of data collected by sensors requires specialized, high-performance processors to enable real-time decision-making. These "brains" are the computational engines of autonomy.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-[#0a223f] rounded-lg shadow-xl p-6">
+                         <h4 class="text-xl font-bold text-center text-white mb-4">Estimated Autonomy Chip Market Share</h4>
+                        <div class="chart-container h-64 md:h-auto">
+                            <canvas id="computeMarketShareChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-[#0d2a4c] rounded-lg shadow-2xl p-6">
+                            <h3 class="text-2xl font-bold text-[#00aaff]">NVIDIA (NVDA)</h3>
+                            <p class="text-sm text-gray-400 mb-3">Dominates with its DRIVE (automotive) and Jetson (robotics) platforms, offering a full hardware and software stack for AI development.</p>
+                            <p class="text-lg font-bold text-white">Q2 FY26 Revenue: $46.7 Billion</p>
+                            <p class="text-sm text-gray-300">Technological Moat: CUDA parallel computing architecture and a deep software ecosystem.</p>
+                        </div>
+                        <div class="bg-[#0d2a4c] rounded-lg shadow-2xl p-6">
+                            <h3 class="text-2xl font-bold text-[#00aaff]">Qualcomm (QCOM)</h3>
+                            <p class="text-sm text-gray-400 mb-3">Leverages its mobile expertise for the Snapdragon Flight and robotics platforms, focusing on power-efficient, integrated solutions.</p>
+                            <p class="text-lg font-bold text-white">Projected FY25 Automotive Revenue Growth: ~50%</p>
+                            <p class="text-sm text-gray-300">Technological Moat: System-on-Chip (SoC) integration and leadership in 5G connectivity.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="software" class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-2 text-center"><span class="text-5xl">③</span> The Nervous System: Software & Connectivity</h2>
+                <p class="text-center text-gray-400 max-w-2xl mx-auto mb-8">Software is the connective tissue that integrates hardware, processes data, and enables intelligent operation. This layer, along with secure connectivity and counter-measure systems, forms the vehicle's central nervous system.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <div class="bg-[#0d2a4c] rounded-lg shadow-2xl p-6 md:col-span-2">
+                        <h3 class="text-2xl font-bold text-[#00aaff] mb-2">Palantir (PLTR)</h3>
+                        <p class="text-gray-400 mb-4">Provides a sophisticated data integration and AI platform (AIP) that allows defense and commercial clients to build complex autonomous operational pictures from disparate sensor data.</p>
+                        <div class="flex flex-wrap gap-4">
+                           <div class="kpi-card p-4 rounded-lg flex-grow">
+                                <p class="text-sm text-gray-400">Q1 2025 Revenue</p>
+                                <p class="text-2xl font-bold text-white">$884 Million</p>
+                            </div>
+                           <div class="kpi-card p-4 rounded-lg flex-grow">
+                                <p class="text-sm text-gray-400">U.S. Commercial Growth (YoY)</p>
+                                <p class="text-2xl font-bold text-white">71%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#0d2a4c] rounded-lg shadow-2xl p-6">
+                        <h3 class="text-xl font-bold text-[#00aaff] mb-2">Airspace Security</h3>
+                        <p class="text-gray-400">The proliferation of drones creates a critical need for counter-drone systems to protect sensitive airspace.</p>
+                        <p class="text-4xl font-black text-white mt-4">$12.6B</p>
+                        <p class="text-sm text-gray-300">Projected Counter-Drone Market by 2030</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="applications" class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-2 text-center"><span class="text-5xl">④</span> Broader Applications: Trucking & Logistics</h2>
+                <p class="text-center text-gray-400 max-w-2xl mx-auto mb-8">The same core technologies are being applied to disrupt the $4 trillion global trucking industry. Leaders in this space are focused on long-haul routes, promising massive efficiency gains and improved safety.</p>
+                 <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                     <div class="lg:col-span-3 bg-[#0a223f] rounded-lg shadow-xl p-6">
+                        <h4 class="text-xl font-bold text-center text-white mb-4">Autonomous Trucking Stock Performance (YTD 2025)</h4>
+                        <div class="chart-container">
+                            <canvas id="truckingStockChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="bg-[#0d2a4c] rounded-lg shadow-2xl p-6 h-full flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-[#00aaff] mb-2">Aurora Innovation (AUR)</h3>
+                            <p class="text-sm text-gray-400 mb-3">Pursuing a "Driver-as-a-Service" model through partnerships with truck manufacturers (PACCAR, Volvo) and logistics providers (FedEx, Uber Freight).</p>
+                             <p class="text-sm"><span class="font-bold text-gray-300">Q2 2025 Milestone:</span> Launched first commercial driverless trucking operations.</p>
+                             <p class="text-sm"><span class="font-bold text-gray-300">Go-to-Market:</span> Partnership-focused, avoiding vertical integration costs.</p>
+                        </div>
+                        <div class="bg-[#0d2a4c] rounded-lg shadow-2xl p-6 h-full flex flex-col justify-center">
+                            <h3 class="text-xl font-bold text-white mb-2">Alphabet's Waymo</h3>
+                             <p class="text-sm text-gray-400">Leverages over a decade of R&D and a vertically integrated hardware/software stack for its Waymo Via trucking division. A major, albeit private, competitor setting the technological pace.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conclusion" class="bg-[#0d2a4c] rounded-lg shadow-2xl p-8">
+                <h2 class="text-3xl font-bold text-white mb-4 text-center">Conclusion: A Diversified Investment Thesis</h2>
+                <p class="text-center text-gray-400 max-w-3xl mx-auto mb-8">
+                    Investing in enabling technologies offers a compelling alternative to pure-play drone manufacturers. While direct drone investments offer high-growth potential tied to hardware sales, "picks and shovels" players provide broader exposure to the entire autonomy megatrend, from cars and trucks to robotics and industrial automation. This can lead to a more resilient portfolio.
+                </p>
+                <div class="flex justify-center items-center">
+                    <div class="w-full max-w-md p-4">
+                        <div class="relative h-48">
+                            <div class="absolute top-0 left-0 w-32 h-32 md:w-40 md:h-40 bg-[#005f7f] rounded-full flex items-center justify-center text-center p-2">
+                                <span class="font-bold text-white">Pure-Play Mfrs.<br><span class="text-xs font-normal text-gray-300">Higher Risk/Reward, Direct Sector Bet</span></span>
+                            </div>
+                             <div class="absolute top-8 right-0 w-32 h-32 md:w-40 md:h-40 bg-[#00aaff] rounded-full flex items-center justify-center text-center p-2">
+                                <span class="font-bold text-white">Enabling Tech<br><span class="text-xs font-normal text-gray-300">Lower Volatility, Broader Exposure</span></span>
+                            </div>
+                             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-16 bg-[#0c4a6e] rounded-lg flex items-center justify-center text-center p-2 z-10">
+                                <span class="font-bold text-white">Diversified Autonomy Portfolio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <p class="text-center text-gray-300 max-w-3xl mx-auto mt-8">
+                    A blended strategy, combining targeted investments in drone leaders with positions in key sensor, chip, and software suppliers, allows an investor to capture the full spectrum of the autonomy revolution while mitigating single-product or single-market risk.
+                </p>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const brilliantBlues = {
+            bgPrimary: 'rgba(2, 16, 36, 0.8)',
+            borderPrimary: '#00aaff',
+            accent1: '#00aaff',
+            accent2: '#0077b6',
+            accent3: '#005f7f',
+            textColor: '#ffffff',
+            gridColor: 'rgba(0, 170, 255, 0.2)'
+        };
+
+        function processLabels(labels) {
+            const maxLen = 16;
+            return labels.map(label => {
+                if (label.length <= maxLen) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const newLabels = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > maxLen) {
+                        newLabels.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                if (currentLine) {
+                    newLabels.push(currentLine.trim());
+                }
+                return newLabels;
+            });
+        }
+        
+        const defaultTooltipCallback = {
+             plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                },
+                 legend: {
+                    labels: {
+                        color: brilliantBlues.textColor
+                    }
+                }
+            }
+        };
+
+        const ctxSensors = document.getElementById('sensorsRevenueChart').getContext('2d');
+        new Chart(ctxSensors, {
+            type: 'bar',
+            data: {
+                labels: ['Luminar (Q2 2025)', 'Ouster (Q1 2025)', 'Teledyne (Q2 2025 Growth)'],
+                datasets: [{
+                    label: 'Revenue in Millions USD / YoY Growth %',
+                    data: [15.6, 33, 4.3],
+                    backgroundColor: [brilliantBlues.accent1, brilliantBlues.accent2, brilliantBlues.accent3],
+                    borderColor: brilliantBlues.borderPrimary,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                ...defaultTooltipCallback,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: brilliantBlues.textColor,
+                            callback: function(value) {
+                                return '$' + value + 'M';
+                            }
+                        },
+                         grid: { color: brilliantBlues.gridColor }
+                    },
+                    x: {
+                        ticks: { color: brilliantBlues.textColor },
+                        grid: { color: 'transparent' }
+                    }
+                }
+            }
+        });
+
+        const ctxCompute = document.getElementById('computeMarketShareChart').getContext('2d');
+        new Chart(ctxCompute, {
+            type: 'doughnut',
+            data: {
+                labels: ['NVIDIA', 'Qualcomm', 'Other'],
+                datasets: [{
+                    label: 'Market Share',
+                    data: [70, 20, 10],
+                    backgroundColor: [brilliantBlues.accent1, brilliantBlues.accent2, brilliantBlues.accent3],
+                    borderColor: '#0a223f',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                ...defaultTooltipCallback,
+                 cutout: '70%',
+            }
+        });
+        
+        const truckingStockData = {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+            datasets: [{
+                label: 'Aurora Innovation (AUR)',
+                data: [4.10, 4.50, 5.20, 4.80, 5.50, 6.10, 5.97, 5.73],
+                borderColor: brilliantBlues.accent1,
+                backgroundColor: 'rgba(0, 170, 255, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        };
+
+        const ctxTrucking = document.getElementById('truckingStockChart').getContext('2d');
+        new Chart(ctxTrucking, {
+            type: 'line',
+            data: truckingStockData,
+            options: {
+                maintainAspectRatio: false,
+                ...defaultTooltipCallback,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                         ticks: {
+                            color: brilliantBlues.textColor,
+                            callback: function(value) {
+                                return '$' + value;
+                            }
+                        },
+                         grid: { color: brilliantBlues.gridColor }
+                    },
+                    x: {
+                        ticks: { color: brilliantBlues.textColor },
+                        grid: { color: 'transparent' }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>

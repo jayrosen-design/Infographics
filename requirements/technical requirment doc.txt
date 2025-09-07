@@ -1,0 +1,89 @@
+Technical Requirements Document: Investment Report Hub
+Version: 1.0
+Date: 2024-07-25
+
+1. Introduction
+1.1. Purpose
+The purpose of this document is to outline the technical requirements for creating a simple, navigable web interface to showcase investment research reports and their corresponding infographics. The project will consist of a central index page that introduces various investment topics and links to individual, more detailed infographic pages.
+
+1.2. Scope
+The scope of this project is limited to the front-end development of an index.html page and the template for individual infographic HTML pages. It also includes the creation of a shared navigation component to ensure a consistent user experience across all pages. The code agent will be responsible for generating the necessary HTML and CSS. All research reports (PDFs) and complete infographics (HTML) are presumed to be pre-existing and located in their respective folders.
+
+1.3. Objectives
+To create a main landing page (index.html) that serves as a hub for all investment topics.
+
+To design a content block for each topic on the index page, featuring a brief description and a representative graphic.
+
+To ensure each content block on the index page links to a corresponding infographic page.
+
+To develop a reusable, shared navigation bar for all HTML pages.
+
+To establish a clear and logical file structure.
+
+2. File & Directory Structure
+The project will adhere to the following file structure:
+
+/ (root)
+|-- index.html
+|-- infographics/
+|   |-- infographic-1.html
+|   |-- infographic-2.html
+|   |-- ... (and so on)
+|-- research/
+|   |-- report-1.pdf
+|   |-- report-2.pdf
+|   |-- ... (and so on)
+
+3. Functional Requirements
+3.1. Index Page (index.html)
+FR-01: The page must contain a main heading introducing the collection of investment reports.
+
+FR-02: The page must display a series of content sections or cards, with each section representing one investment topic.
+
+FR-03: Each topic section must include:
+
+A title for the investment topic.
+
+A brief, one-to-two-sentence description.
+
+A small, representative graphic (can be an inline SVG or a simple div styled with CSS).
+
+A hyperlink (<a> tag) that wraps the section or a "Read More" button, pointing to the corresponding infographic HTML page.
+
+FR-04: The page must include the shared navigation component.
+
+3.2. Infographic Pages (infographics/*.html)
+FR-05: Each infographic page will serve as a container for the pre-made infographic content. For this project, a placeholder will be used.
+
+FR-06: Each infographic page must include the shared navigation component for consistent site-wide navigation.
+
+FR-07: The page should have a link to the full PDF research document.
+
+3.3. Shared Navigation Component
+FR-08: A navigation bar must be present at the top of index.html and all infographics/*.html pages.
+
+FR-09: The navigation bar should contain a "Home" link pointing back to index.html.
+
+FR-10: It may contain other relevant links, such as "About" or "Contact," which can be placeholder links (#).
+
+4. Non-Functional Requirements
+4.1. Design and User Experience
+NFR-01: The design should be clean, professional, and modern.
+
+NFR-02: The layout must be fully responsive and function correctly on desktop, tablet, and mobile devices.
+
+NFR-03: The color palette should be professional, suitable for a financial or research context.
+
+NFR-04: Fonts should be legible and professional. "Inter" or a similar sans-serif font is recommended.
+
+4.2. Technology Stack
+NFR-05: All pages will be created using HTML5.
+
+NFR-06: Styling will be achieved using Tailwind CSS, loaded via a CDN link in the <head> of each HTML file.
+
+5. Implementation Details
+The code agent will generate the index.html file first.
+
+Next, it will generate a template for an infographic page, which can be duplicated and modified for each new topic.
+
+Placeholder content will be used for topic titles, descriptions, and links, which can be easily replaced with actual data.

@@ -1,0 +1,580 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Biotechnology: Investment Research Infographic</title>
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .kpi-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #004AAD;
+        }
+        .kpi-label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #4A5568;
+            margin-top: 0.5rem;
+        }
+        .flowchart-step {
+            background-color: #ffffff;
+            border: 2px solid #99C7FF;
+            color: #004AAD;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            flex-grow: 1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .flowchart-arrow {
+            color: #007BFF;
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1rem;
+        }
+        .swot-card {
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            color: white;
+        }        
+        /* Dropdown animations */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-gray-800">    <!-- Enhanced Navigation with Sector Dropdowns -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Investment Hub</h1>
+                                <p class="text-xs text-gray-500">Research & Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-12">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="../index.html" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+                            
+                            <!-- Technology Sector -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Technology
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="ai-infrastructure.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Infrastructure</div>
+                                            <div class="text-xs text-gray-500">Data centers, semiconductors & chips</div>
+                                        </a>
+                                        <a href="quantum-computing.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Quantum Computing</div>
+                                            <div class="text-xs text-gray-500">Next-generation computing systems</div>
+                                        </a>
+                                        <a href="autonomy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Autonomy & AI</div>
+                                            <div class="text-xs text-gray-500">Autonomous systems integration</div>
+                                        </a>
+                                        <a href="drone-industry.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Drone Technology</div>
+                                            <div class="text-xs text-gray-500">Commercial drones & AV tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Aerospace & Defense -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Aerospace & Defense
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="space-race-2.0.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Space Race 2.0</div>
+                                            <div class="text-xs text-gray-500">Commercial space economy</div>
+                                        </a>
+                                        <a href="global-conflict.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Global Defense</div>
+                                            <div class="text-xs text-gray-500">War preparedness & defense tech</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Energy & Resources -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Energy & Resources
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="nuclear-energy.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Nuclear Energy</div>
+                                            <div class="text-xs text-gray-500">Clean energy for AI & space</div>
+                                        </a>
+                                        <a href="materials-resources.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Critical Materials</div>
+                                            <div class="text-xs text-gray-500">Rare earth & advanced materials</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Healthcare & Innovation -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Healthcare & Innovation
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="biotechnology.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">AI Biotechnology</div>
+                                            <div class="text-xs text-gray-500">Drug discovery & personalized medicine</div>
+                                        </a>
+                                        <a href="future-education.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">EdTech Innovation</div>
+                                            <div class="text-xs text-gray-500">AI-powered education platforms</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Economy -->
+                            <div class="dropdown relative">
+                                <button class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center transition-colors">
+                                    Digital Economy
+                                    <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100">
+                                    <div class="py-2">
+                                        <a href="metaverse.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Metaverse</div>
+                                            <div class="text-xs text-gray-500">Virtual worlds & digital assets</div>
+                                        </a>
+                                        <a href="aggressive-growth-ira.html" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            <div class="font-medium">Growth Strategy</div>
+                                            <div class="text-xs text-gray-500">Aggressive IRA portfolios</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PDF Report Link -->
+                            <a href="../research/Investing in AI Healthcare Innovation.pdf" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Full Report (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Enhanced Navigation -->
+
+    <header class="bg-[#004AAD] text-white p-6 md:p-10 text-center shadow-lg">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-2">The Next Frontier: Investing in AI-Driven Biotechnology</h1>
+        <p class="text-lg md:text-xl max-w-4xl mx-auto text-[#99C7FF]">An analytical overview of emerging leaders, technological trends, and strategic considerations for navigating the convergence of AI and life sciences.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="introduction" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-6 text-[#004AAD]">The AI-Biotech Revolution is Here</h2>
+            <p class="max-w-3xl mx-auto text-center text-lg text-gray-600 mb-8">
+                The integration of artificial intelligence into biotechnology is not a future concept; it's a present reality reshaping drug discovery, diagnostics, and personalized medicine. This convergence is creating a new asset class of companies poised for significant growth, driven by efficiencies that promise to shorten development timelines and increase success rates. For the informed investor, this represents a pivotal moment to identify the innovators building the future of healthcare.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="kpi-card">
+                    <div class="kpi-number">$177B</div>
+                    <div class="kpi-label">Projected AI in Healthcare Market by 2030</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number">>40%</div>
+                    <div class="kpi-label">Reduction in Preclinical Drug Discovery Timelines</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number">~2.5x</div>
+                    <div class="kpi-label">Increase in Phase I to Approval Success Rate</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="landscape" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-6 text-[#004AAD]">Mapping the Innovation Landscape</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Venture Capital Funding Distribution in AI-Biotech</h3>
+                    <div class="chart-container h-[300px] md:h-[400px]">
+                        <canvas id="fundingDonutChart"></canvas>
+                    </div>
+                </div>
+                <div class="text-gray-700">
+                    <h3 class="text-xl font-bold mb-4">Key Investment Areas</h3>
+                    <p class="mb-6">
+                        Venture capital is aggressively funding companies across several key verticals. While AI-driven drug discovery and development platforms capture the largest share, next-generation diagnostics and personalized digital therapeutics are rapidly emerging as high-growth areas. These allocations highlight market confidence in platforms that can generate novel intellectual property and solve systemic healthcare inefficiencies.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="text-[#004AAD] font-bold mr-2">ðŸ§¬ AI Drug Discovery:</span> Platforms using machine learning to identify novel targets and design molecules.</li>
+                        <li class="flex items-start"><span class="text-[#0062D6] font-bold mr-2">ðŸ”¬ Advanced Diagnostics:</span> AI algorithms for interpreting medical imaging, genomic data, and digital pathology.</li>
+                        <li class="flex items-start"><span class="text-[#007BFF] font-bold mr-2">ðŸ’» Digital Therapeutics:</span> Software-based interventions to treat or manage diseases.</li>
+                        <li class="flex items-start"><span class="text-[#4DA3FF] font-bold mr-2">âš™ï¸ Clinical Trial Optimization:</span> AI tools for patient recruitment, site selection, and data analysis to accelerate trials.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="spotlight" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#004AAD]">Company Spotlights: Beyond the Obvious</h2>
+            <p class="max-w-3xl mx-auto text-center text-lg text-gray-600 mb-8">
+                While established players and ETFs like ARKG offer broad exposure, true alpha may be found in specialized companies with defensible technology moats. Below are three such innovators, evaluated on key metrics that signal long-term potential.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+                    <h3 class="text-xl font-bold mb-2 text-[#004AAD]">Recursion (RXRX)</h3>
+                    <p class="text-sm font-semibold text-gray-500 mb-4">Tech-Bio Platform</p>
+                    <p class="text-gray-700 flex-grow">Utilizes a unique, integrated system combining automated wet-lab biology with neural networks to map biology. Their OS for biology aims to industrialize drug discovery, creating massive, proprietary biological datasets that serve as a significant competitive advantage.</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+                    <h3 class="text-xl font-bold mb-2 text-[#004AAD]">Insitro</h3>
+                    <p class="text-sm font-semibold text-gray-500 mb-4">Machine Learning for Disease Modeling (Private)</p>
+                    <p class="text-gray-700 flex-grow">Focused on creating predictive models of disease from human data at scale. By integrating machine learning with high-throughput biology, Insitro aims to generate deeper insights into disease pathology, potentially leading to more effective and safer therapeutics.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+                    <h3 class="text-xl font-bold mb-2 text-[#004AAD]">SchrÃ¶dinger (SDGR)</h3>
+                    <p class="text-sm font-semibold text-gray-500 mb-4">Physics-Based Computational Platform</p>
+                    <p class="text-gray-700 flex-grow">Blends physics-based modeling with machine learning to predict molecular properties with high accuracy. This allows for the digital design of novel molecules, significantly reducing the trial-and-error of traditional chemistry and accelerating the path to viable drug candidates.</p>
+                </div>
+
+                <div class="md:col-span-2 lg:col-span-3 bg-white rounded-lg shadow-md p-6 mt-8">
+                     <h3 class="text-xl font-bold text-center mb-4">Comparative Innovation Scorecard</h3>
+                     <div class="chart-container h-[400px] md:h-[450px]">
+                        <canvas id="innovationRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="political" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#004AAD]">Navigating the Political & Regulatory Environment</h2>
+            <p class="max-w-3xl mx-auto text-center text-lg text-gray-600 mb-8">
+                A political climate perceived as skeptical of science presents both challenges and opportunities. While federal funding for basic research may face headwinds, the drive for healthcare efficiency and reduced drug prices is a powerful, bipartisan tailwind. Companies whose technologies directly address these economic imperatives may prove resilient.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="swot-card bg-green-500">
+                    <h3 class="text-2xl font-bold mb-2">Strengths & Opportunities</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Economic Imperative:</strong> AI's ability to lower drug development costs aligns with political goals of reducing healthcare spending.</li>
+                        <li><strong>Private Funding Robustness:</strong> The sector is heavily backed by venture capital and corporate pharma, insulating it from sole reliance on public funds.</li>
+                        <li><strong>FDA Modernization:</strong> Regulatory bodies like the FDA are actively creating frameworks for AI/ML-based tools and digital health, providing clearer pathways to market.</li>
+                        <li><strong>Global Competitiveness:</strong> National interest in maintaining leadership in biotech provides a strong underlying support structure.</li>
+                    </ul>
+                </div>
+                <div class="swot-card bg-red-500">
+                    <h3 class="text-2xl font-bold mb-2">Weaknesses & Threats</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>NIH Funding Uncertainty:</strong> Potential cuts to foundational research grants could slow the pipeline of academic discoveries that fuel commercial innovation.</li>
+                        <li><strong>Talent Immigration:</strong> A restrictive immigration policy could limit access to top-tier global talent in both AI and biology.</li>
+                        <li><strong>Regulatory Lag:</strong> Despite progress, complex regulations can still move slower than technology, creating approval bottlenecks for truly novel platforms.</li>
+                         <li><strong>Data Privacy & Ethics:</strong> Public and political scrutiny over the use of patient data requires careful navigation and robust ethical frameworks.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="strategy" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#004AAD]">Investment Strategy & Future Outlook</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                 <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Historical Performance & Forward Look: Biotech vs. S&P 500</h3>
+                    <div class="chart-container">
+                        <canvas id="marketLineChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">A Platform-Centric Approach</h3>
+                    <p class="mb-4 text-gray-700">
+                        The biotech sector is inherently volatile due to binary clinical trial outcomes. A strategic approach involves investing in the "picks and shovels" â€” companies with robust, scalable platforms that are not dependent on the success of a single drug candidate. These platform companies, like those spotlighted, often generate revenue through partnerships with multiple pharmaceutical giants, diversifying their risk and creating recurring revenue streams. The chart opposite shows biotech's historical volatility but also its potential for outperformance, a trend AI is expected to amplify.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <h3 class="text-2xl font-bold text-center mb-6 text-[#004AAD]">Due Diligence Funnel for AI-Biotech</h3>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="flowchart-step">Identify<br>Technology Trend</div>
+                    <div class="flowchart-arrow hidden md:flex">â†’</div>
+                    <div class="flowchart-step">Analyze Platform<br>Defensibility</div>
+                    <div class="flowchart-arrow hidden md:flex">â†’</div>
+                    <div class="flowchart-step">Evaluate Team &<br>Partnerships</div>
+                    <div class="flowchart-arrow hidden md:flex">â†’</div>
+                    <div class="flowchart-step">Assess Financials<br>& Valuation</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#004AAD] text-white text-center p-6 mt-8">
+        <p class="font-semibold">For Informational & Research Purposes Only.</p>
+        <p class="text-sm text-[#99C7FF]">This document does not constitute investment advice. Conduct your own due diligence before making any investment decisions. Data as of Q3 2025.</p>
+    </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const primaryColor = '#004AAD';
+        const secondaryColor = '#007BFF';
+        const tertiaryColor = '#4DA3FF';
+        const accentColor = '#99C7FF';
+        const grayColor = '#CBD5E0';
+
+        const processLabels = (labels) => {
+            const maxLen = 16;
+            return labels.map(label => {
+                if (label.length <= maxLen) return label;
+                let words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                for (let word of words) {
+                    if ((currentLine + ' ' + word).trim().length > maxLen) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                }
+                lines.push(currentLine.trim());
+                return lines;
+            });
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const defaultChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#4A5568',
+                        font: {
+                            family: "'Inter', sans-serif"
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: '#1A202C',
+                    titleFont: { family: "'Inter', sans-serif", size: 14 },
+                    bodyFont: { family: "'Inter', sans-serif", size: 12 },
+                    padding: 10,
+                    cornerRadius: 4
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: '#4A5568' },
+                    grid: { display: false }
+                },
+                y: {
+                    ticks: { color: '#4A5568' },
+                    grid: { color: '#E2E8F0' }
+                }
+            }
+        };
+
+        const fundingDonutCtx = document.getElementById('fundingDonutChart');
+        if (fundingDonutCtx) {
+            new Chart(fundingDonutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['AI Drug Discovery & Development', 'Advanced Diagnostics', 'Digital Therapeutics', 'Clinical Trial Optimization'],
+                    datasets: [{
+                        label: 'VC Funding %',
+                        data: [55, 20, 15, 10],
+                        backgroundColor: [primaryColor, secondaryColor, tertiaryColor, accentColor],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: { ...defaultChartOptions, cutout: '60%' }
+            });
+        }
+        
+        const innovationRadarCtx = document.getElementById('innovationRadarChart');
+        if (innovationRadarCtx) {
+            new Chart(innovationRadarCtx, {
+                type: 'radar',
+                data: {
+                    labels: processLabels(['AI Platform Maturity', 'Proprietary Data Moat', 'Clinical Pipeline Strength', 'Strategic Partnerships', 'Market Potential']),
+                    datasets: [{
+                        label: 'Recursion (RXRX)',
+                        data: [9, 9, 7, 8, 8],
+                        backgroundColor: 'rgba(0, 74, 173, 0.2)',
+                        borderColor: primaryColor,
+                        pointBackgroundColor: primaryColor,
+                    }, {
+                        label: 'Insitro',
+                        data: [8, 9, 6, 7, 9],
+                        backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                        borderColor: secondaryColor,
+                        pointBackgroundColor: secondaryColor,
+                    },
+                    {
+                        label: 'SchrÃ¶dinger (SDGR)',
+                        data: [9, 7, 8, 8, 7],
+                        backgroundColor: 'rgba(77, 163, 255, 0.2)',
+                        borderColor: tertiaryColor,
+                        pointBackgroundColor: tertiaryColor,
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    scales: {
+                       r: {
+                            angleLines: { color: '#E2E8F0' },
+                            grid: { color: '#E2E8F0' },
+                            pointLabels: { 
+                                font: { size: 12, family: "'Inter', sans-serif" },
+                                color: '#4A5568'
+                            },
+                            ticks: {
+                                backdropColor: 'rgba(255, 255, 255, 0.75)',
+                                color: '#4A5568'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        const marketLineCtx = document.getElementById('marketLineChart');
+        if(marketLineCtx) {
+            new Chart(marketLineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026 (P)', '2027 (P)'],
+                    datasets: [{
+                        label: 'Nasdaq Biotech Index (NBI)',
+                        data: [100, 125, 110, 118, 130, 145, 165, 190],
+                        borderColor: primaryColor,
+                        backgroundColor: 'rgba(0, 74, 173, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'S&P 500 Index',
+                        data: [100, 122, 115, 128, 140, 150, 160, 172],
+                        borderColor: grayColor,
+                        backgroundColor: 'rgba(203, 213, 224, 0.1)',
+                        fill: false,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    scales: {
+                        y: { 
+                            ...defaultChartOptions.scales.y,
+                             ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...defaultChartOptions.plugins,
+                        tooltip: {
+                             ...defaultChartOptions.plugins.tooltip,
+                             callbacks: {
+                                 ...defaultChartOptions.plugins.tooltip.callbacks,
+                                 label: function(context) {
+                                     return `${context.dataset.label}: ${context.formattedValue}% Growth`;
+                                 }
+                             }
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
+
